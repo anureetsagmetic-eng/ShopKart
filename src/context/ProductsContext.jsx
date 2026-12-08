@@ -5,7 +5,7 @@ export const ProductsContext = createContext(null);
 
 const PRODUCTS_KEY = 'shopkart_products';
 const CATALOG_VERSION_KEY = 'shopkart_catalog_version';
-const CURRENT_CATALOG_VERSION = '4';
+const CURRENT_CATALOG_VERSION = '5';
 
 const DEFAULT_REVIEWS = {
   1: [
@@ -89,13 +89,18 @@ export function ProductsProvider({ children }) {
           if (savedVersion === CURRENT_CATALOG_VERSION) {
             return parsed.map(enrichProduct);
           }
-          // Merge newly added default products while preserving existing items & reviews
+          // Merge newly added default products & sync updated default images while preserving existing items & reviews
+          const defaultById = new Map(initialProducts.map((p) => [p.id, p]));
+          const syncedParsed = parsed.map((p) => {
+            const def = defaultById.get(p.id);
+            return def ? { ...p, image: def.image } : p;
+          });
           const existingIds = new Set(parsed.map((p) => p.id));
           const missingDefaults = initialProducts.filter(
             (p) => !existingIds.has(p.id)
           );
           localStorage.setItem(CATALOG_VERSION_KEY, CURRENT_CATALOG_VERSION);
-          return [...parsed, ...missingDefaults].map(enrichProduct);
+          return [...syncedParsed, ...missingDefaults].map(enrichProduct);
         }
       }
       localStorage.setItem(CATALOG_VERSION_KEY, CURRENT_CATALOG_VERSION);

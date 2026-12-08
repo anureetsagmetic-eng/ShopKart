@@ -559,7 +559,7 @@ export const products = [
     category: 'Home & Kitchen',
     rating: 4.9,
     image:
-      'https://images.unsplash.com/photo-1584990347449-a42e52b63847?auto=format&fit=crop&w=600&q=80',
+      'https://images.unsplash.com/photo-1556909128-2293de4be38e?auto=format&fit=crop&w=600&q=80',
     description:
       'Enameled heavy-duty cast iron pot engineered for even heat retention from stovetop to oven.',
   },
