@@ -1,10 +1,28 @@
-import { createContext, useMemo, useState } from 'react';
+import { createContext, useEffect, useMemo, useState } from 'react';
 
 export const CartContext = createContext(null);
 
+const CART_KEY = 'shopkart_cart';
+
 export function CartProvider({ children }) {
-  const [items, setItems] = useState([]);
+  const [items, setItems] = useState(() => {
+    try {
+      const saved = localStorage.getItem(CART_KEY);
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [lastOrder, setLastOrder] = useState(null);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(CART_KEY, JSON.stringify(items));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [items]);
 
   const addToCart = (product) => {
     setItems((prev) => {
@@ -36,6 +54,10 @@ export function CartProvider({ children }) {
     );
   };
 
+  const clearCart = () => {
+    setItems([]);
+  };
+
   const totalItems = useMemo(
     () => items.reduce((sum, item) => sum + item.quantity, 0),
     [items]
@@ -55,6 +77,9 @@ export function CartProvider({ children }) {
     addToCart,
     removeFromCart,
     updateQuantity,
+    clearCart,
+    lastOrder,
+    setLastOrder,
   };
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

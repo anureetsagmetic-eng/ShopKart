@@ -1,5 +1,6 @@
 import { Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { useCart } from '../hooks/useCart';
+import { useNavigation } from '../hooks/useNavigation';
 
 export function CartDrawer() {
   const {
@@ -10,8 +11,14 @@ export function CartDrawer() {
     updateQuantity,
     removeFromCart,
   } = useCart();
+  const { navigate } = useNavigation();
 
   if (!isCartOpen) return null;
+
+  const handleCheckout = () => {
+    setIsCartOpen(false);
+    navigate('checkout');
+  };
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
@@ -49,16 +56,10 @@ export function CartDrawer() {
             <ul className="divide-y divide-slate-100">
               {items.map((item) => (
                 <li key={item.id} className="flex gap-4 py-4">
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    className="h-20 w-20 shrink-0 rounded-xl bg-slate-100 object-cover"
-                  />
+                  <img src={item.image} alt={item.name} className="h-20 w-20 shrink-0 rounded-xl bg-slate-100 object-cover" />
                   <div className="flex flex-1 flex-col justify-between">
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="text-sm font-semibold text-slate-900">
-                        {item.name}
-                      </h3>
+                      <h3 className="text-sm font-semibold text-slate-900"> {item.name} </h3>
                       <button
                         type="button"
                         onClick={() => removeFromCart(item.id)}
@@ -111,6 +112,7 @@ export function CartDrawer() {
             </div>
             <button
               type="button"
+              onClick={handleCheckout}
               className="mt-4 w-full rounded-xl bg-indigo-600 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 active:scale-[0.99]"
             >
               Checkout
