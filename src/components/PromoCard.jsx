@@ -1,56 +1,46 @@
 import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { PROMO_CARDS } from '../data/storefrontData';
-import { useLenis } from '../hooks/useLenis';
+import { categoryToSlug } from '../utils/formatCurrency';
 
-export function PromoCard({ promo, onSelectCategory }) {
-  const { scrollTo } = useLenis();
-
-  const handleClick = () => {
-    if (promo.category) {
-      onSelectCategory?.(promo.category);
-    }
-    scrollTo('#catalog', { offset: -80 });
-  };
+export function PromoCard({ promo }) {
+  const targetPath =
+    promo.category && promo.category !== 'All'
+      ? `/category/${categoryToSlug(promo.category)}`
+      : '/shop';
 
   return (
-    <button
-      type="button"
-      onClick={handleClick}
-      className="group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+    <Link
+      to={targetPath}
+      className="group flex flex-col justify-between px-4 py-5 text-left transition hover:bg-[#EAE4D9]/50 dark:hover:bg-stone-800/40"
     >
       <div>
-        <span
-          className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${promo.accent}`}
-        >
+        <span className="text-[10px] font-bold tracking-[0.16em] text-[#B96848] uppercase">
           {promo.badge}
         </span>
-        <h3 className="mt-3 text-base font-bold text-slate-900 group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-400">
+        <h3 className="mt-1.5 text-base font-bold text-[#25231F] group-hover:text-[#78816B] dark:text-[#F5F1E9]">
           {promo.title}
         </h3>
-        <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+        <p className="mt-1 text-xs text-[#77736B] dark:text-[#A8A298]">
           {promo.subtitle}
         </p>
       </div>
-      <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-indigo-600">
+      <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-bold tracking-wider text-[#25231F] uppercase dark:text-[#F5F1E9]">
         Explore
-        <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+        <ArrowRight className="h-3 w-3 transition group-hover:translate-x-1" />
       </span>
-    </button>
+    </Link>
   );
 }
 
-export function PromoCardsRow({ onSelectCategory }) {
+export function PromoCardsRow() {
   return (
     <section
       aria-label="Promotional offers"
-      className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+      className="grid grid-cols-1 divide-y divide-[#E4DED3] border-y border-[#E4DED3] sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4 dark:divide-stone-800 dark:border-stone-800"
     >
       {PROMO_CARDS.map((promo) => (
-        <PromoCard
-          key={promo.id}
-          promo={promo}
-          onSelectCategory={onSelectCategory}
-        />
+        <PromoCard key={promo.id} promo={promo} />
       ))}
     </section>
   );

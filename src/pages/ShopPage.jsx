@@ -186,24 +186,29 @@ export function ShopPage() {
       />
 
       {routeCategory ? (
-        <div className="mb-8 rounded-3xl bg-gradient-to-r from-indigo-950 via-slate-900 to-indigo-900 px-6 py-8 text-white sm:px-10">
-          <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-indigo-200">
-            Category Collection
+        <div className="mb-10 border-b border-[var(--sk-border)] pb-8">
+          <span className="text-[11px] font-bold tracking-[0.18em] text-[var(--sk-accent)] uppercase">
+            Department Collection
           </span>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight sm:text-4xl">
-            {routeCategory}
-          </h1>
-          <p className="mt-1.5 max-w-xl text-sm text-slate-300">
-            Explore {filteredProducts.length} curated items in {routeCategory}.
-          </p>
+          <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <h1 className="text-3xl font-bold tracking-tight text-[var(--sk-text)] sm:text-5xl">
+              {routeCategory}
+            </h1>
+            <p className="text-sm text-[var(--sk-text-muted)]">
+              {filteredProducts.length} curated items
+            </p>
+          </div>
         </div>
       ) : (
-        <div className="mb-8">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+        <div className="mb-10 border-b border-[var(--sk-border)] pb-6">
+          <span className="text-[11px] font-bold tracking-[0.18em] text-[var(--sk-accent)] uppercase">
+            Complete Directory
+          </span>
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-[var(--sk-text)] sm:text-4xl">
             Shop All Products
           </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            Filter by category, price, rating, and availability.
+          <p className="mt-1 text-sm text-[var(--sk-text-muted)]">
+            Filter by department, price, rating, and availability.
           </p>
         </div>
       )}
@@ -233,17 +238,17 @@ export function ShopPage() {
         </div>
 
         <div className="lg:col-span-9">
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white px-4 py-3 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => setMobileFiltersOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 lg:hidden dark:border-slate-700 dark:text-slate-200"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-900 lg:hidden dark:border-slate-700 dark:text-slate-200"
               >
                 <SlidersHorizontal className="h-3.5 w-3.5" />
                 Filters
               </button>
-              <span className="text-xs font-medium text-slate-600 sm:text-sm dark:text-slate-400">
+              <span className="text-xs font-medium text-slate-500 sm:text-sm dark:text-slate-400">
                 Showing {pagedProducts.length} of {filteredProducts.length}{' '}
                 results
               </span>
@@ -258,7 +263,7 @@ export function ShopPage() {
                     updateParam('sort', e.target.value, 'featured')
                   }
                   aria-label="Sort products"
-                  className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 outline-none focus:border-indigo-500 sm:text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                  className="rounded-xl border border-[var(--sk-border)] bg-white px-3 py-2 text-xs font-semibold text-[var(--sk-text)] outline-none focus:border-[var(--sk-accent)] sm:text-sm"
                 >
                   <option value="featured">Sort: Featured</option>
                   <option value="price-asc">Price: Low to High</option>
@@ -276,8 +281,8 @@ export function ShopPage() {
                   onClick={() => updateParam('view', 'grid', 'grid')}
                   className={`rounded-lg p-1.5 transition ${
                     viewMode === 'grid'
-                      ? 'bg-indigo-600 text-white'
-                      : 'text-slate-500 hover:text-slate-800 dark:text-slate-400'
+                      ? 'bg-[var(--sk-accent)] text-white'
+                      : 'text-[var(--sk-text-muted)] hover:text-[var(--sk-text)]'
                   }`}
                 >
                   <LayoutGrid className="h-4 w-4" />
@@ -289,8 +294,8 @@ export function ShopPage() {
                   onClick={() => updateParam('view', 'list', 'grid')}
                   className={`rounded-lg p-1.5 transition ${
                     viewMode === 'list'
-                      ? 'bg-indigo-600 text-white'
-                      : 'text-slate-500 hover:text-slate-800 dark:text-slate-400'
+                      ? 'bg-[var(--sk-accent)] text-white'
+                      : 'text-[var(--sk-text-muted)] hover:text-[var(--sk-text)]'
                   }`}
                 >
                   <List className="h-4 w-4" />
@@ -306,7 +311,7 @@ export function ShopPage() {
                   key={chip.key}
                   type="button"
                   onClick={chip.onRemove}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100 dark:bg-indigo-950/70 dark:text-indigo-300"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--sk-bg-alt)] px-3 py-1 text-xs font-semibold text-[var(--sk-text)] transition hover:bg-[var(--sk-accent-soft)] hover:text-[var(--sk-accent-text)]"
                 >
                   <span>{chip.label}</span>
                   <X className="h-3 w-3" />
@@ -315,7 +320,7 @@ export function ShopPage() {
               <button
                 type="button"
                 onClick={clearAllFilters}
-                className="text-xs font-semibold text-slate-600 underline hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                className="text-xs font-semibold text-slate-500 underline hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
               >
                 Clear all
               </button>
@@ -362,8 +367,8 @@ export function ShopPage() {
                         }}
                         className={`h-10 w-10 rounded-xl text-sm font-semibold transition ${
                           safePage === pNum
-                            ? 'bg-indigo-600 text-white shadow-xs'
-                            : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                            ? 'bg-[var(--sk-accent)] text-white shadow-xs'
+                            : 'border border-[var(--sk-border)] bg-white text-[var(--sk-text)] hover:bg-[var(--sk-bg-alt)]'
                         }`}
                       >
                         {pNum}

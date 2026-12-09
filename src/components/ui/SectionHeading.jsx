@@ -3,7 +3,7 @@ export function SectionHeading({ eyebrow, title, subtitle, action }) {
     <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
       <div>
         {eyebrow && (
-          <span className="mb-1 inline-block text-xs font-bold tracking-wider text-indigo-600 uppercase dark:text-indigo-400">
+          <span className="mb-1 inline-block text-xs font-bold tracking-wider text-[var(--sk-accent)] uppercase">
             {eyebrow}
           </span>
         )}

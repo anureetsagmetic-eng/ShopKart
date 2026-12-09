@@ -14,17 +14,17 @@ export function Accordion({ items = [] }) {
               type="button"
               aria-expanded={isOpen}
               onClick={() => setOpenIndex(isOpen ? -1 : idx)}
-              className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-sm font-semibold text-slate-900 transition hover:bg-slate-50 dark:text-white dark:hover:bg-slate-800/50 sm:text-base"
+              className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-sm font-semibold text-slate-900 transition hover:bg-slate-50/60 sm:text-base dark:text-slate-50 dark:hover:bg-slate-800/50"
             >
               <span>{item.title}</span>
               <ChevronDown
                 className={`h-4 w-4 shrink-0 text-slate-500 transition-transform duration-200 ${
-                  isOpen ? 'rotate-180 text-indigo-600' : ''
+                  isOpen ? 'rotate-180 text-[var(--sk-accent)]' : ''
                 }`}
               />
             </button>
             {isOpen && (
-              <div className="px-6 pb-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              <div className="px-6 pb-5 text-sm leading-relaxed text-slate-500 dark:text-slate-300">
                 {item.content}
               </div>
             )}

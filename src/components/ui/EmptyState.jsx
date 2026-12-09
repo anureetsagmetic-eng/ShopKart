@@ -9,9 +9,9 @@ export function EmptyState({
   onAction,
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center dark:border-slate-700 dark:bg-slate-900">
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 px-6 py-16 text-center dark:border-slate-700 dark:bg-slate-900">
       {Icon && (
-        <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400">
+        <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--sk-accent-soft)] text-[var(--sk-accent)]">
           <Icon className="h-7 w-7" />
         </span>
       )}
@@ -27,7 +27,7 @@ export function EmptyState({
         (actionTo ? (
           <Link
             to={actionTo}
-            className="mt-6 rounded-xl bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
+            className="mt-6 rounded-xl bg-[var(--sk-accent)] px-6 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[var(--sk-accent-hover)]"
           >
             {actionLabel}
           </Link>
@@ -35,7 +35,7 @@ export function EmptyState({
           <button
             type="button"
             onClick={onAction}
-            className="mt-6 rounded-xl bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
+            className="mt-6 rounded-xl bg-[var(--sk-accent)] px-6 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[var(--sk-accent-hover)]"
           >
             {actionLabel}
           </button>

@@ -143,10 +143,10 @@ export function CheckoutPage() {
               key={id}
               className={`flex items-center gap-2 rounded-2xl border px-3 py-2.5 text-xs font-semibold transition sm:px-4 sm:text-sm ${
                 isCurrent
-                  ? 'border-indigo-600 bg-indigo-50 text-indigo-700 dark:border-indigo-500 dark:bg-indigo-950/60 dark:text-indigo-300'
+                  ? 'border-[var(--sk-accent)] bg-[var(--sk-accent-soft)] text-[var(--sk-accent-text)]'
                   : isCompleted
-                    ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300'
-                    : 'border-slate-200 bg-white text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400'
+                    ? 'border-emerald-600/30 bg-emerald-600/10 text-emerald-600'
+                    : 'border-[var(--sk-border)] bg-white text-[var(--sk-text-muted)]'
               }`}
             >
               <Icon className="h-4 w-4 shrink-0" />
@@ -159,13 +159,13 @@ export function CheckoutPage() {
       <div className="grid gap-8 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-7">
           {step === 1 && (
-            <section className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+            <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
               <h2 className="text-lg font-bold text-slate-900 dark:text-white">
                 1. Shipping Address
               </h2>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-400">
+                  <label className="block text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">
                     Full Name *
                   </label>
                   <input
@@ -173,11 +173,11 @@ export function CheckoutPage() {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Alex Johnson"
-                    className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="mt-1.5 w-full rounded-xl border border-[var(--sk-border)] bg-white px-3.5 py-2.5 text-sm text-[var(--sk-text)] outline-none focus:border-[var(--sk-accent)]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-400">
+                  <label className="block text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">
                     Email *
                   </label>
                   <input
@@ -185,11 +185,11 @@ export function CheckoutPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="mt-1.5 w-full rounded-xl border border-[var(--sk-border)] bg-white px-3.5 py-2.5 text-sm text-[var(--sk-text)] outline-none focus:border-[var(--sk-accent)]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-400">
+                  <label className="block text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">
                     Phone (Optional)
                   </label>
                   <input
@@ -197,11 +197,11 @@ export function CheckoutPage() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+1 555-0199"
-                    className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="mt-1.5 w-full rounded-xl border border-[var(--sk-border)] bg-white px-3.5 py-2.5 text-sm text-[var(--sk-text)] outline-none focus:border-[var(--sk-accent)]"
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-400">
+                  <label className="block text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">
                     Street Address *
                   </label>
                   <input
@@ -209,11 +209,11 @@ export function CheckoutPage() {
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
                     placeholder="123 Market Street, Apt 4B"
-                    className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="mt-1.5 w-full rounded-xl border border-[var(--sk-border)] bg-white px-3.5 py-2.5 text-sm text-[var(--sk-text)] outline-none focus:border-[var(--sk-accent)]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-400">
+                  <label className="block text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">
                     City *
                   </label>
                   <input
@@ -221,11 +221,11 @@ export function CheckoutPage() {
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                     placeholder="San Francisco"
-                    className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="mt-1.5 w-full rounded-xl border border-[var(--sk-border)] bg-white px-3.5 py-2.5 text-sm text-[var(--sk-text)] outline-none focus:border-[var(--sk-accent)]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-400">
+                  <label className="block text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">
                     Postal Code *
                   </label>
                   <input
@@ -233,7 +233,7 @@ export function CheckoutPage() {
                     value={postalCode}
                     onChange={(e) => setPostalCode(e.target.value)}
                     placeholder="94103"
-                    className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="mt-1.5 w-full rounded-xl border border-[var(--sk-border)] bg-white px-3.5 py-2.5 text-sm text-[var(--sk-text)] outline-none focus:border-[var(--sk-accent)]"
                   />
                 </div>
               </div>
@@ -241,7 +241,7 @@ export function CheckoutPage() {
           )}
 
           {step === 2 && (
-            <section className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+            <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
               <h2 className="text-lg font-bold text-slate-900 dark:text-white">
                 2. Delivery Method
               </h2>
@@ -251,15 +251,15 @@ export function CheckoutPage() {
                   onClick={() => setShippingMethod('standard')}
                   className={`flex w-full items-center justify-between rounded-2xl border p-4 text-left transition ${
                     shippingMethod === 'standard'
-                      ? 'border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/50'
-                      : 'border-slate-200 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800'
+                      ? 'border-[var(--sk-accent)] bg-[var(--sk-accent-soft)]'
+                      : 'border-[var(--sk-border)] hover:bg-[var(--sk-bg-alt)]'
                   }`}
                 >
                   <div>
                     <p className="text-sm font-bold text-slate-900 dark:text-white">
                       Standard Shipping (3–5 business days)
                     </p>
-                    <p className="text-xs text-slate-600 dark:text-slate-400">
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
                       Free on orders over {formatCurrency(FREE_SHIPPING_THRESHOLD)}
                     </p>
                   </div>
@@ -275,15 +275,15 @@ export function CheckoutPage() {
                   onClick={() => setShippingMethod('express')}
                   className={`flex w-full items-center justify-between rounded-2xl border p-4 text-left transition ${
                     shippingMethod === 'express'
-                      ? 'border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/50'
-                      : 'border-slate-200 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800'
+                      ? 'border-[var(--sk-accent)] bg-[var(--sk-accent-soft)]'
+                      : 'border-[var(--sk-border)] hover:bg-[var(--sk-bg-alt)]'
                   }`}
                 >
                   <div>
                     <p className="text-sm font-bold text-slate-900 dark:text-white">
                       Express Air Shipping (1–2 business days)
                     </p>
-                    <p className="text-xs text-slate-600 dark:text-slate-400">
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
                       Priority tracked delivery
                     </p>
                   </div>
@@ -296,7 +296,7 @@ export function CheckoutPage() {
           )}
 
           {step === 3 && (
-            <section className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+            <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
               <h2 className="text-lg font-bold text-slate-900 dark:text-white">
                 3. Payment (Mock Demo)
               </h2>
@@ -312,8 +312,8 @@ export function CheckoutPage() {
                     onClick={() => setPaymentMethod(opt.id)}
                     className={`rounded-xl border px-4 py-3 text-left text-sm font-semibold transition ${
                       paymentMethod === opt.id
-                        ? 'border-indigo-600 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300'
-                        : 'border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300'
+                        ? 'border-[var(--sk-accent)] bg-[var(--sk-accent-soft)] text-[var(--sk-accent-text)]'
+                        : 'border-[var(--sk-border)] text-[var(--sk-text)] hover:bg-[var(--sk-bg-alt)]'
                     }`}
                   >
                     {opt.label}
@@ -324,7 +324,7 @@ export function CheckoutPage() {
               {paymentMethod === 'card' && (
                 <div className="mt-4 grid gap-3 rounded-xl bg-slate-50 p-4 sm:grid-cols-2 dark:bg-slate-800/60">
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400">
+                    <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400">
                       Mock Card Ending In
                     </label>
                     <input
@@ -341,11 +341,11 @@ export function CheckoutPage() {
           )}
 
           {step === 4 && (
-            <section className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+            <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
               <h2 className="text-lg font-bold text-slate-900 dark:text-white">
                 4. Review &amp; Confirm
               </h2>
-              <div className="mt-4 space-y-3 text-sm text-slate-600 dark:text-slate-300">
+              <div className="mt-4 space-y-3 text-sm text-slate-500 dark:text-slate-300">
                 <div className="rounded-xl bg-slate-50 p-4 dark:bg-slate-800/60">
                   <p className="font-bold text-slate-900 dark:text-white">
                     Delivering to {fullName}
@@ -374,7 +374,7 @@ export function CheckoutPage() {
           )}
 
           {error && (
-            <div className="rounded-xl bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700">
+            <div className="rounded-xl bg-orange-500/10 px-4 py-3 text-sm font-medium text-orange-600">
               {error}
             </div>
           )}
@@ -384,7 +384,7 @@ export function CheckoutPage() {
               <button
                 type="button"
                 onClick={() => setStep((s) => s - 1)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
               >
                 <ArrowLeft className="h-4 w-4" />
                 Back
@@ -392,7 +392,7 @@ export function CheckoutPage() {
             ) : (
               <Link
                 to="/cart"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-400"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-slate-900 dark:text-slate-400"
               >
                 <ArrowLeft className="h-4 w-4" />
                 Back to Cart
@@ -403,7 +403,7 @@ export function CheckoutPage() {
               <button
                 type="button"
                 onClick={handleNextStep}
-                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700"
+                className="inline-flex items-center gap-2 rounded-xl bg-[var(--sk-accent)] px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[var(--sk-accent-hover)]"
               >
                 Continue
                 <ArrowRight className="h-4 w-4" />
@@ -422,11 +422,11 @@ export function CheckoutPage() {
         </div>
 
         <aside className="lg:col-span-5">
-          <div className="sticky top-24 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+          <div className="sticky top-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
             <h2 className="text-lg font-bold text-slate-900 dark:text-white">
               Order Summary
             </h2>
-            <ul className="mt-4 divide-y divide-slate-100 dark:divide-slate-800">
+            <ul className="mt-4 divide-y divide-slate-200/70 dark:divide-slate-800">
               {items.map((item) => (
                 <li key={item.id} className="flex items-center gap-3 py-3">
                   <img
@@ -450,25 +450,25 @@ export function CheckoutPage() {
             </ul>
 
             <div className="mt-4 space-y-2 border-t border-slate-200 pt-4 text-sm dark:border-slate-800">
-              <div className="flex justify-between text-slate-600 dark:text-slate-400">
+              <div className="flex justify-between text-slate-500 dark:text-slate-400">
                 <span>Subtotal</span>
                 <span className="font-medium text-slate-900 dark:text-white">
                   {formatCurrency(subtotal)}
                 </span>
               </div>
               {discountAmount > 0 && (
-                <div className="flex justify-between text-emerald-700 dark:text-emerald-400">
+                <div className="flex justify-between text-emerald-600 dark:text-emerald-400">
                   <span>Discount ({appliedCoupon?.code})</span>
                   <span>-{formatCurrency(discountAmount)}</span>
                 </div>
               )}
-              <div className="flex justify-between text-slate-600 dark:text-slate-400">
+              <div className="flex justify-between text-slate-500 dark:text-slate-400">
                 <span>Shipping</span>
                 <span className="font-medium text-slate-900 dark:text-white">
                   {shippingCost === 0 ? 'Free' : formatCurrency(shippingCost)}
                 </span>
               </div>
-              <div className="flex justify-between text-slate-600 dark:text-slate-400">
+              <div className="flex justify-between text-slate-500 dark:text-slate-400">
                 <span>Estimated Tax (8%)</span>
                 <span className="font-medium text-slate-900 dark:text-white">
                   {formatCurrency(tax)}

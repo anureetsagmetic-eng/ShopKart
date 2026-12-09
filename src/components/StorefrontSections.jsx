@@ -1,26 +1,30 @@
 import {
   ArrowRight,
   ArrowUp,
-  Camera,
   CheckCircle2,
-  Dumbbell,
+  Gift,
   Headphones,
-  Home as HomeIcon,
-  Laptop,
   Mail,
+  Plus,
   RotateCcw,
   ShieldCheck,
-  Shirt,
   Sparkles,
   Star,
   Truck,
 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { TESTIMONIALS } from '../data/storefrontData';
+import { useCart } from '../hooks/useCart';
 import { useLenis } from '../hooks/useLenis';
+import { useProducts } from '../hooks/useProducts';
+import { useTheme } from '../hooks/useTheme';
 import { useToast } from '../hooks/useToast';
 import { categoryToSlug, formatCurrency } from '../utils/formatCurrency';
+import {
+  BellsOrnament,
+  FestiveStarOrnament,
+  WreathOrnament,
+} from './campaigns/ChristmasOrnaments';
 
 const FALLBACK_IMAGE =
   'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80';
@@ -66,73 +70,122 @@ export function RevealSection({ children, className = '' }) {
 const CATEGORY_TILES = [
   {
     name: 'Electronics',
-    icon: Laptop,
-    color: 'bg-indigo-50 text-indigo-600 dark:bg-indigo-950/70 dark:text-indigo-400',
-  },
-  {
-    name: 'Fashion',
-    icon: Shirt,
-    color: 'bg-rose-50 text-rose-600 dark:bg-rose-950/70 dark:text-rose-400',
+    subtitle: 'Monitors, SSDs & Smart Tech',
+    image:
+      'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=900&q=80',
+    span: 'md:col-span-2 md:row-span-2 min-h-[280px] md:min-h-[360px]',
   },
   {
     name: 'Audio',
-    icon: Headphones,
-    color: 'bg-sky-50 text-sky-600 dark:bg-sky-950/70 dark:text-sky-400',
+    subtitle: 'Headphones & Speakers',
+    image:
+      'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80',
+    span: 'md:col-span-2 min-h-[170px]',
+  },
+  {
+    name: 'Fashion',
+    subtitle: 'Apparel & Carry',
+    image:
+      'https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=700&q=80',
+    span: 'min-h-[170px]',
   },
   {
     name: 'Home & Kitchen',
-    icon: HomeIcon,
-    color: 'bg-amber-50 text-amber-700 dark:bg-amber-950/70 dark:text-amber-400',
+    subtitle: 'Cookware & Decor',
+    image:
+      'https://images.unsplash.com/photo-1556909128-2293de4be38e?auto=format&fit=crop&w=700&q=80',
+    span: 'min-h-[170px]',
   },
   {
     name: 'Beauty',
-    icon: Sparkles,
-    color: 'bg-pink-50 text-pink-600 dark:bg-pink-950/70 dark:text-pink-400',
+    subtitle: 'Skincare & Scents',
+    image:
+      'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=700&q=80',
+    span: 'min-h-[170px]',
   },
   {
     name: 'Sports',
-    icon: Dumbbell,
-    color: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-400',
+    subtitle: 'Training & Recovery',
+    image:
+      'https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?auto=format&fit=crop&w=700&q=80',
+    span: 'min-h-[170px]',
   },
   {
     name: 'Photography',
-    icon: Camera,
-    color: 'bg-violet-50 text-violet-600 dark:bg-violet-950/70 dark:text-violet-400',
+    subtitle: 'Cameras & Lenses',
+    image:
+      'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80',
+    span: 'md:col-span-2 min-h-[170px]',
   },
 ];
 
 export function ShopByCategory() {
+  const { isChristmas, activeCampaign } = useTheme();
+  const seasonalSubtitles = isChristmas
+    ? activeCampaign?.content?.categorySubtitles
+    : null;
+
   return (
     <section aria-labelledby="shop-by-category-heading">
-      <div className="mb-5 flex items-end justify-between">
-        <h2
-          id="shop-by-category-heading"
-          className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-white"
-        >
-          Shop by Category
-        </h2>
+      <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span
+            className={`text-xs font-bold tracking-wider uppercase ${
+              isChristmas ? 'text-[#B91C2C]' : 'text-blue-600'
+            }`}
+          >
+            {isChristmas
+              ? activeCampaign?.content?.categorySectionEyebrow
+              : 'Browse Departments'}
+          </span>
+          <h2
+            id="shop-by-category-heading"
+            className="mt-1 text-2xl font-extrabold tracking-tight text-[var(--sk-text)] sm:text-3xl"
+          >
+            {isChristmas
+              ? activeCampaign?.content?.categorySectionTitle
+              : 'Shop by Category'}
+          </h2>
+        </div>
         <Link
           to="/shop"
-          className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+          className={`inline-flex items-center gap-1.5 text-sm font-semibold hover:underline ${
+            isChristmas ? 'text-[#176B45]' : 'text-blue-600'
+          }`}
         >
-          View All <ArrowRight className="h-3.5 w-3.5" />
+          All Categories <ArrowRight className="h-4 w-4" />
         </Link>
       </div>
-      <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-        {CATEGORY_TILES.map(({ name, icon: Icon, color }) => (
+
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+        {CATEGORY_TILES.map(({ name, subtitle, image, span }) => (
           <Link
             key={name}
             to={`/category/${categoryToSlug(name)}`}
-            className="group flex flex-col items-center gap-2.5 rounded-2xl border border-slate-200/80 bg-white p-4 text-center shadow-2xs transition hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-700"
+            className={`group relative flex flex-col justify-end overflow-hidden rounded-2xl bg-slate-900 p-5 shadow-xs ${span}`}
           >
-            <span
-              className={`flex h-12 w-12 items-center justify-center rounded-full transition group-hover:scale-105 ${color}`}
-            >
-              <Icon className="h-5 w-5" />
-            </span>
-            <span className="text-xs font-semibold text-slate-800 group-hover:text-indigo-600 dark:text-slate-200 dark:group-hover:text-indigo-400">
-              {name}
-            </span>
+            <img
+              src={image}
+              alt={name}
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            />
+            <div
+              className={`absolute inset-0 bg-gradient-to-t ${
+                isChristmas
+                  ? 'from-[#104B32]/90 via-[#104B32]/30 to-transparent'
+                  : 'from-slate-950/85 via-slate-950/30 to-transparent'
+              }`}
+            />
+            <div className="relative z-10">
+              <p className="text-[11px] font-medium text-white/80">
+                {seasonalSubtitles?.[name] || subtitle}
+              </p>
+              <div className="mt-0.5 flex items-center justify-between gap-2">
+                <h3 className="text-lg font-bold text-white">{name}</h3>
+                <ArrowRight className="h-4 w-4 shrink-0 text-white/80 transition group-hover:translate-x-1" />
+              </div>
+            </div>
           </Link>
         ))}
       </div>
@@ -140,97 +193,175 @@ export function ShopByCategory() {
   );
 }
 
-const BENTO_ITEMS = [
-  {
-    id: 'bento-tech',
-    eyebrow: 'Workspace Edit',
-    title: 'Flagship Electronics & 4K Displays',
-    subtitle: 'Minimalist desks, SSDs & tactile keyboards',
-    category: 'Electronics',
-    image:
-      'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=900&q=80',
-    span: 'lg:col-span-6 lg:row-span-2 min-h-[280px] lg:min-h-[380px]',
-  },
-  {
-    id: 'bento-fashion',
-    eyebrow: 'Season Capsule',
-    title: 'Modern Wardrobe',
-    subtitle: 'Linen, denim & cashmere staples',
-    category: 'Fashion',
-    image:
-      'https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=800&q=80',
-    span: 'lg:col-span-6 min-h-[180px]',
-  },
-  {
-    id: 'bento-kitchen',
-    eyebrow: 'Culinary Craft',
-    title: 'Home & Kitchen',
-    subtitle: 'Cast iron & pour-over essentials',
-    category: 'Home & Kitchen',
-    image:
-      'https://images.unsplash.com/photo-1556909128-2293de4be38e?auto=format&fit=crop&w=700&q=80',
-    span: 'lg:col-span-3 min-h-[180px]',
-  },
-  {
-    id: 'bento-beauty',
-    eyebrow: 'Daily Rituals',
-    title: 'Clean Beauty',
-    subtitle: 'Botanical serums & scents',
-    category: 'Beauty',
-    image:
-      'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=700&q=80',
-    span: 'lg:col-span-3 min-h-[180px]',
-  },
-];
+export function FeaturedCollection({ products = [], onQuickView }) {
+  const { addToCart } = useCart();
+  const { showToast } = useToast();
+  const { isChristmas, activeCampaign } = useTheme();
 
-export function BentoCollections() {
+  if (products.length === 0) return null;
+  const featuredItems = products.slice(0, 4);
+  const seasonal = isChristmas
+    ? activeCampaign?.content?.featuredCollection
+    : null;
+
   return (
-    <section aria-labelledby="bento-heading">
-      <div className="mb-5 flex items-end justify-between">
+    <section aria-labelledby="featured-collection-heading">
+      <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2
-            id="bento-heading"
-            className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-white"
+          <span
+            className={`text-xs font-bold tracking-wider uppercase ${
+              isChristmas ? 'text-[#B91C2C]' : 'text-blue-600'
+            }`}
           >
-            Curated Collections
+            {seasonal?.eyebrow || 'Featured Collection'}
+          </span>
+          <h2
+            id="featured-collection-heading"
+            className="mt-1 text-2xl font-extrabold tracking-tight text-[var(--sk-text)] sm:text-3xl"
+          >
+            {seasonal?.title || 'The 2026 Tech & Lifestyle Edit'}
           </h2>
-          <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">
-            Handpicked edits designed around how you live and work.
-          </p>
         </div>
+        <Link
+          to="/category/electronics"
+          className={`inline-flex items-center gap-1.5 text-sm font-semibold hover:underline ${
+            isChristmas ? 'text-[#176B45]' : 'text-blue-600'
+          }`}
+        >
+          Explore Collection <ArrowRight className="h-4 w-4" />
+        </Link>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        {BENTO_ITEMS.map((item) => (
-          <Link
-            key={item.id}
-            to={`/category/${categoryToSlug(item.category)}`}
-            className={`group relative flex flex-col justify-end overflow-hidden rounded-3xl bg-slate-900 p-6 shadow-sm ${item.span}`}
-          >
-            <img
-              src={item.image}
-              alt={item.title}
-              loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent" />
-            <div className="relative z-10">
-              <span className="inline-block rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-200 backdrop-blur-xs">
-                {item.eyebrow}
-              </span>
-              <h3 className="mt-2 text-xl font-bold text-white sm:text-2xl">
-                {item.title}
-              </h3>
-              <p className="mt-1 text-xs text-slate-200 sm:text-sm">
-                {item.subtitle}
-              </p>
-              <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-white group-hover:text-indigo-300">
-                Shop Collection
-                <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" />
-              </span>
+      <div className="grid gap-6 lg:grid-cols-12">
+        {/* Left: Large Promotional Visual */}
+        <Link
+          to="/category/electronics"
+          className="group relative flex min-h-[340px] flex-col justify-end overflow-hidden rounded-3xl bg-slate-950 p-7 text-white lg:col-span-5"
+        >
+          <img
+            src={
+              seasonal?.bannerImage ||
+              'https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=900&q=80'
+            }
+            alt={seasonal?.bannerTitle || '2026 Tech & Lifestyle Edit'}
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover opacity-70 transition duration-500 group-hover:scale-105"
+          />
+          <div
+            className={`absolute inset-0 bg-gradient-to-t ${
+              isChristmas
+                ? 'from-[#104B32] via-[#104B32]/40 to-transparent'
+                : 'from-slate-950 via-slate-950/40 to-transparent'
+            }`}
+          />
+          <div className="relative z-10">
+            {isChristmas && (
+              <FestiveStarOrnament className="mb-2 h-5 w-5 opacity-90" />
+            )}
+            <span
+              className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold text-white ${
+                isChristmas ? 'bg-[#B91C2C]' : 'bg-blue-600'
+              }`}
+            >
+              {isChristmas ? (
+                <Gift className="h-3 w-3" />
+              ) : (
+                <Sparkles className="h-3 w-3" />
+              )}
+              {isChristmas ? 'Holiday Edit' : 'New Season'}
+            </span>
+            <h3 className="mt-3 text-2xl font-extrabold sm:text-3xl">
+              {seasonal?.bannerTitle || 'Upgrade Your Daily Setup'}
+            </h3>
+            <p className="mt-2 text-sm text-white/85">
+              {seasonal?.bannerSubtitle ||
+                'Precision monitors, wireless audio, and smart carry built to work together seamlessly.'}
+            </p>
+            <span className="mt-5 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-xs font-bold text-slate-950 transition hover:bg-slate-100">
+              {seasonal?.bannerCta || 'Shop the Edit'}{' '}
+              <ArrowRight className="h-3.5 w-3.5" />
+            </span>
+          </div>
+        </Link>
+
+        {/* Right: 2x2 Featured Product Cards */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+          {featuredItems.map((item) => (
+            <div
+              key={item.id}
+              className={`group flex flex-col justify-between rounded-2xl border p-4 transition hover:bg-white hover:shadow-md ${
+                isChristmas
+                  ? 'border-[#E5E7EB] bg-[#F7F9F7] hover:border-[#176B45]/40'
+                  : 'border-slate-200/80 bg-slate-50/70 hover:border-blue-200'
+              }`}
+            >
+              <div className="flex gap-4">
+                <Link
+                  to={`/product/${item.id}`}
+                  className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-white"
+                >
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                  />
+                </Link>
+                <div className="min-w-0 flex-1">
+                  <span
+                    className={`text-[11px] font-semibold ${
+                      isChristmas ? 'text-[#176B45]' : 'text-blue-600'
+                    }`}
+                  >
+                    {item.category}
+                  </span>
+                  <Link to={`/product/${item.id}`} className="block">
+                    <h3 className="mt-0.5 line-clamp-2 text-sm font-bold text-[var(--sk-text)] group-hover:text-[var(--sk-accent)]">
+                      {item.name}
+                    </h3>
+                  </Link>
+                  <div className="mt-2 flex items-baseline gap-2">
+                    <span className="text-base font-extrabold text-[var(--sk-text)]">
+                      {formatCurrency(item.price)}
+                    </span>
+                    {item.originalPrice && item.originalPrice > item.price && (
+                      <span className="text-xs text-slate-400 line-through">
+                        {formatCurrency(item.originalPrice)}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-4 flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    addToCart(item);
+                    showToast(`Added ${item.name} to cart`);
+                  }}
+                  className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-semibold text-white transition ${
+                    isChristmas
+                      ? 'bg-[#B91C2C] hover:bg-[#991B1B]'
+                      : 'bg-slate-900 hover:bg-blue-600'
+                  }`}
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  Add to Cart
+                </button>
+                {onQuickView && (
+                  <button
+                    type="button"
+                    onClick={() => onQuickView(item.id)}
+                    className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                  >
+                    Quick View
+                  </button>
+                )}
+              </div>
             </div>
-          </Link>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -246,13 +377,13 @@ export function HorizontalProductRow({
 
   return (
     <section aria-label={title}>
-      <div className="mb-4 flex items-baseline justify-between">
+      <div className="mb-5 flex items-baseline justify-between">
         <div>
-          <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-white">
+          <h2 className="text-xl font-bold tracking-tight text-[var(--sk-text)] sm:text-2xl">
             {title}
           </h2>
           {subtitle && (
-            <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">
+            <p className="mt-0.5 text-sm text-[var(--sk-text-muted)]">
               {subtitle}
             </p>
           )}
@@ -266,11 +397,11 @@ export function HorizontalProductRow({
         {products.map((product) => (
           <div
             key={product.id}
-            className="group w-52 shrink-0 snap-start overflow-hidden rounded-2xl border border-slate-200/80 bg-white text-left shadow-2xs transition hover:-translate-y-0.5 hover:shadow-md sm:w-56 dark:border-slate-800 dark:bg-slate-900"
+            className="group w-52 shrink-0 snap-start overflow-hidden rounded-2xl border border-[var(--sk-border)] bg-white text-left shadow-2xs transition hover:-translate-y-0.5 hover:shadow-md sm:w-56"
           >
             <Link
               to={`/product/${product.id}`}
-              className="relative block aspect-[4/3] w-full overflow-hidden bg-slate-100 dark:bg-slate-800"
+              className="relative block aspect-[4/3] w-full overflow-hidden bg-slate-100"
             >
               <img
                 src={product.image}
@@ -281,38 +412,25 @@ export function HorizontalProductRow({
                 }}
                 className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
               />
-              {product.badge && (
-                <span className="absolute top-2.5 left-2.5 rounded-full bg-slate-900/85 px-2.5 py-0.5 text-[10px] font-semibold text-white">
-                  {product.badge}
-                </span>
-              )}
             </Link>
             <div className="p-3.5">
-              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              <span className="text-[11px] font-medium text-[var(--sk-accent)]">
                 {product.category}
               </span>
               <Link to={`/product/${product.id}`} className="block">
-                <h3 className="mt-0.5 line-clamp-1 text-sm font-semibold text-slate-900 group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-400">
+                <h3 className="mt-0.5 line-clamp-1 text-sm font-semibold text-[var(--sk-text)] group-hover:text-[var(--sk-accent)]">
                   {product.name}
                 </h3>
               </Link>
               <div className="mt-1.5 flex items-center justify-between">
-                <div className="flex items-baseline gap-1.5">
-                  <span className="text-sm font-bold text-slate-900 dark:text-white">
-                    {formatCurrency(product.price)}
-                  </span>
-                  {product.originalPrice &&
-                    product.originalPrice > product.price && (
-                      <span className="text-xs text-slate-500 line-through">
-                        {formatCurrency(product.originalPrice)}
-                      </span>
-                    )}
-                </div>
+                <span className="text-sm font-bold text-[var(--sk-text)]">
+                  {formatCurrency(product.price)}
+                </span>
                 {onQuickView && (
                   <button
                     type="button"
                     onClick={() => onQuickView(product.id)}
-                    className="text-[11px] font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+                    className="text-[11px] font-semibold text-[var(--sk-accent)] hover:underline"
                   >
                     Quick View
                   </button>
@@ -326,45 +444,114 @@ export function HorizontalProductRow({
   );
 }
 
-const TRUST_ITEMS = [
+const EXPERIENCE_ITEMS = [
+  {
+    icon: Sparkles,
+    title: 'Curated Quality',
+    desc: 'Every product is vetted for build quality, performance, and everyday reliability.',
+  },
   {
     icon: Truck,
-    title: 'Free Shipping',
-    desc: 'On all orders over $50',
+    title: 'Free Express Dispatch',
+    desc: 'Complimentary tracked shipping on all orders over $50.',
   },
   {
     icon: RotateCcw,
-    title: '30-Day Returns',
-    desc: 'Hassle-free exchanges',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Secure Payments',
-    desc: '256-bit encrypted checkout',
+    title: '30-Day Free Returns',
+    desc: 'Try it at home with zero-hassle exchanges and fast refunds.',
   },
   {
     icon: Headphones,
-    title: '24/7 Support',
-    desc: 'Dedicated customer care',
+    title: '24/7 Expert Support',
+    desc: 'Real product specialists ready to help whenever you need.',
   },
 ];
+
+export function BrandExperienceSection() {
+  const { isChristmas } = useTheme();
+
+  return (
+    <section
+      aria-labelledby="brand-exp-heading"
+      className={`py-14 transition-colors duration-300 ${
+        isChristmas ? 'bg-[#F7F9F7]' : 'bg-slate-50'
+      }`}
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span
+              className={`text-xs font-bold tracking-wider uppercase ${
+                isChristmas ? 'text-[#B91C2C]' : 'text-blue-600'
+              }`}
+            >
+              Why ShopKart
+            </span>
+            <h2
+              id="brand-exp-heading"
+              className="mt-1 text-2xl font-extrabold tracking-tight text-[var(--sk-text)] sm:text-3xl"
+            >
+              Built Around a Better Shopping Experience
+            </h2>
+          </div>
+          <Link
+            to="/about"
+            className={`inline-flex items-center gap-1.5 text-sm font-semibold hover:underline ${
+              isChristmas ? 'text-[#176B45]' : 'text-blue-600'
+            }`}
+          >
+            Learn More <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {EXPERIENCE_ITEMS.map(({ icon: Icon, title, desc }) => (
+            <div
+              key={title}
+              className="rounded-2xl border border-[var(--sk-border)] bg-white p-6 shadow-2xs"
+            >
+              <span
+                className={`flex h-11 w-11 items-center justify-center rounded-xl ${
+                  isChristmas
+                    ? 'bg-[#176B45]/10 text-[#176B45]'
+                    : 'bg-blue-50 text-blue-600'
+                }`}
+              >
+                <Icon className="h-5 w-5" />
+              </span>
+              <h3 className="mt-4 text-base font-bold text-[var(--sk-text)]">
+                {title}
+              </h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-[var(--sk-text-muted)]">
+                {desc}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export function TrustBadges() {
   return (
     <section
       aria-label="Store guarantees"
-      className="grid grid-cols-2 gap-4 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-2xs lg:grid-cols-4 dark:border-slate-800 dark:bg-slate-900"
+      className="grid grid-cols-2 gap-4 rounded-2xl border border-[var(--sk-border)] bg-[var(--sk-bg-alt)] p-6 lg:grid-cols-4"
     >
-      {TRUST_ITEMS.map(({ icon: Icon, title, desc }) => (
-        <div key={title} className="flex items-center gap-3.5">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/70 dark:text-indigo-400">
+      {[
+        { icon: Truck, title: 'Free Shipping', desc: 'On orders over $50' },
+        { icon: RotateCcw, title: '30-Day Returns', desc: 'Hassle-free exchanges' },
+        { icon: ShieldCheck, title: 'Secure Payments', desc: '256-bit encrypted' },
+        { icon: Headphones, title: '24/7 Support', desc: 'Dedicated care' },
+      ].map(({ icon: Icon, title, desc }) => (
+        <div key={title} className="flex items-center gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--sk-accent-soft)] text-[var(--sk-accent)]">
             <Icon className="h-5 w-5" />
           </span>
           <div>
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-              {title}
-            </h3>
-            <p className="text-xs text-slate-600 dark:text-slate-400">{desc}</p>
+            <h3 className="text-sm font-bold text-[var(--sk-text)]">{title}</h3>
+            <p className="text-xs text-[var(--sk-text-muted)]">{desc}</p>
           </div>
         </div>
       ))}
@@ -373,46 +560,90 @@ export function TrustBadges() {
 }
 
 export function CustomerTestimonials() {
+  const { products } = useProducts();
+  const { isChristmas } = useTheme();
+
+  // Use genuine reviews from the product catalog (no fabricated testimonials)
+  const realReviews = useMemo(() => {
+    const collected = [];
+    for (const product of products) {
+      if (!product.reviews?.length) continue;
+      for (const rev of product.reviews) {
+        collected.push({
+          id: `${product.id}-${rev.id}`,
+          author: rev.author,
+          rating: rev.rating,
+          comment: rev.comment,
+          productId: product.id,
+          productName: product.name,
+        });
+      }
+    }
+    return collected.slice(0, 3);
+  }, [products]);
+
+  if (realReviews.length === 0) return null;
+
   return (
     <section aria-labelledby="testimonials-heading">
-      <div className="mb-6 text-center">
+      <div className="mb-8 text-center">
+        <span
+          className={`text-xs font-bold tracking-wider uppercase ${
+            isChristmas ? 'text-[#B91C2C]' : 'text-blue-600'
+          }`}
+        >
+          Customer Reviews
+        </span>
         <h2
           id="testimonials-heading"
-          className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-white"
+          className="mt-1 text-2xl font-extrabold tracking-tight text-[var(--sk-text)] sm:text-3xl"
         >
-          Loved by Thousands of Shoppers
+          What Shoppers Are Saying
         </h2>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-          Verified reviews from our ShopKart community.
-        </p>
       </div>
 
       <div className="grid gap-6 md:grid-cols-3">
-        {TESTIMONIALS.map((item) => (
+        {realReviews.map((item) => (
           <article
             key={item.id}
-            className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900"
+            className="flex flex-col justify-between rounded-2xl border border-[var(--sk-border)] bg-white p-6 shadow-2xs"
           >
             <div>
               <div className="flex items-center gap-0.5">
                 {[1, 2, 3, 4, 5].map((s) => (
                   <Star
                     key={s}
-                    className="h-4 w-4 fill-amber-400 text-amber-400"
+                    className={`h-4 w-4 ${
+                      s <= item.rating
+                        ? 'fill-amber-400 text-amber-400'
+                        : 'text-slate-200'
+                    }`}
                   />
                 ))}
               </div>
-              <p className="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                &ldquo;{item.quote}&rdquo;
+              <p className="mt-3 text-sm leading-relaxed text-[var(--sk-text)]">
+                &ldquo;{item.comment}&rdquo;
               </p>
             </div>
-            <div className="mt-5 border-t border-slate-100 pt-4 dark:border-slate-800">
-              <p className="text-sm font-bold text-slate-900 dark:text-white">
-                {item.name}
-              </p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                {item.role}
-              </p>
+            <div className="mt-5 flex items-center gap-3 border-t border-[var(--sk-border)] pt-4">
+              <span
+                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white ${
+                  isChristmas ? 'bg-[#176B45]' : 'bg-blue-600'
+                }`}
+              >
+                {item.author[0]}
+              </span>
+              <div className="min-w-0">
+                <p className="text-sm font-bold text-[var(--sk-text)]">
+                  {item.author}
+                </p>
+                <Link
+                  to={`/product/${item.productId}`}
+                  className="block truncate text-xs text-[var(--sk-accent)] hover:underline"
+                >
+                  {item.productName}
+                </Link>
+              </div>
             </div>
           </article>
         ))}
@@ -421,92 +652,14 @@ export function CustomerTestimonials() {
   );
 }
 
-const GALLERY_PHOTOS = [
-  {
-    id: 'ig-1',
-    alt: 'Wireless headphones workspace setup',
-    src: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=80',
-  },
-  {
-    id: 'ig-2',
-    alt: 'Minimalist smart watch on wrist',
-    src: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=500&q=80',
-  },
-  {
-    id: 'ig-3',
-    alt: 'Pour-over coffee ceramic mug',
-    src: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=500&q=80',
-  },
-  {
-    id: 'ig-4',
-    alt: 'Classic denim jacket lookbook',
-    src: 'https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=500&q=80',
-  },
-  {
-    id: 'ig-5',
-    alt: 'Botanical vitamin C serum bottle',
-    src: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=500&q=80',
-  },
-  {
-    id: 'ig-6',
-    alt: 'Mirrorless camera flatlay',
-    src: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=500&q=80',
-  },
-];
-
-export function InstagramGallery() {
-  return (
-    <section aria-labelledby="ig-gallery-heading">
-      <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h2
-            id="ig-gallery-heading"
-            className="flex items-center gap-2 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-white"
-          >
-            <Camera className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
-            Styled by You
-          </h2>
-          <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">
-            Tag <span className="font-semibold">@shopkart.store</span> to be
-            featured in our community lookbook.
-          </p>
-        </div>
-        <Link
-          to="/shop"
-          className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
-        >
-          Shop the Look <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
-      </div>
-
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-        {GALLERY_PHOTOS.map((photo) => (
-          <Link
-            key={photo.id}
-            to="/shop"
-            className="group relative aspect-square overflow-hidden rounded-2xl bg-slate-100 dark:bg-slate-800"
-          >
-            <img
-              src={photo.src}
-              alt={photo.alt}
-              loading="lazy"
-              className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 flex items-center justify-center bg-slate-900/40 opacity-0 transition group-hover:opacity-100">
-              <Camera className="h-6 w-6 text-white" />
-            </div>
-          </Link>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 export function NewsletterSection() {
   const { showToast } = useToast();
+  const { isChristmas, activeCampaign } = useTheme();
   const [email, setEmail] = useState('');
   const [error, setError] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+
+  const seasonal = isChristmas ? activeCampaign?.content?.newsletter : null;
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -524,26 +677,47 @@ export function NewsletterSection() {
   return (
     <section
       aria-labelledby="newsletter-heading"
-      className="rounded-3xl bg-slate-900 px-6 py-10 text-white sm:px-10 sm:py-12 dark:border dark:border-slate-800"
+      className={`relative overflow-hidden rounded-3xl px-6 py-10 text-white transition-colors duration-300 sm:px-10 sm:py-12 ${
+        isChristmas
+          ? 'bg-gradient-to-r from-[#B91C2C] via-[#A31624] to-[#881320]'
+          : 'bg-slate-950'
+      }`}
     >
-      <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-6 lg:flex-row">
+      {isChristmas && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden"
+        >
+          <WreathOrnament className="absolute -top-2 -left-2 hidden h-16 w-16 opacity-85 sm:block" />
+          <BellsOrnament className="absolute right-4 bottom-2 hidden h-12 w-12 opacity-85 sm:block" />
+          <FestiveStarOrnament className="absolute top-4 right-16 hidden h-5 w-5 opacity-75 md:block" />
+        </div>
+      )}
+      <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center justify-between gap-6 lg:flex-row">
         <div className="text-center lg:text-left">
+          <span
+            className={`text-xs font-bold tracking-wider uppercase ${
+              isChristmas ? 'text-[#FCEBED]' : 'text-blue-400'
+            }`}
+          >
+            {seasonal?.eyebrow || 'Stay Updated'}
+          </span>
           <h2
             id="newsletter-heading"
-            className="text-xl font-bold tracking-tight sm:text-2xl"
+            className="mt-1 text-xl font-extrabold tracking-tight sm:text-2xl"
           >
-            Get 10% Off Your Next Order
+            {seasonal?.title || 'Get 10% Off Your First Order'}
           </h2>
-          <p className="mt-1 text-sm text-slate-300">
-            Subscribe for early access to flash deals, new arrivals, and
-            curated picks.
+          <p className="mt-1 text-sm text-white/80">
+            {seasonal?.subtitle ||
+              'Subscribe for new product drops, flash deals, and exclusive codes.'}
           </p>
         </div>
 
         {subscribed ? (
-          <div className="inline-flex items-center gap-2 rounded-xl bg-emerald-500/20 px-4 py-3 text-sm font-semibold text-emerald-200">
-            <CheckCircle2 className="h-5 w-5 text-emerald-400" />
-            You are subscribed! Check your inbox for code WELCOME10.
+          <div className="inline-flex items-center gap-2 rounded-xl bg-white/15 px-4 py-3 text-sm font-semibold text-white">
+            <CheckCircle2 className="h-5 w-5 text-emerald-300" />
+            Subscribed! Use code WELCOME10 at checkout.
           </div>
         ) : (
           <form onSubmit={handleSubmit} noValidate className="w-full max-w-md">
@@ -556,18 +730,22 @@ export function NewsletterSection() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email address"
                   aria-label="Email address for newsletter"
-                  className="w-full rounded-xl border border-slate-700 bg-slate-800 py-3 pr-4 pl-10 text-sm text-white placeholder-slate-400 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/30"
+                  className="w-full rounded-xl border border-white/20 bg-white/10 py-3 pr-4 pl-10 text-sm text-white placeholder-white/60 outline-none focus:border-white"
                 />
               </div>
               <button
                 type="submit"
-                className="rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-indigo-500 active:scale-[0.98]"
+                className={`rounded-xl px-6 py-3 text-sm font-semibold transition active:scale-[0.98] ${
+                  isChristmas
+                    ? 'bg-white text-[#B91C2C] shadow-sm hover:bg-[#FCEBED]'
+                    : 'bg-blue-600 text-white hover:bg-blue-500'
+                }`}
               >
                 Subscribe
               </button>
             </div>
             {error && (
-              <p className="mt-2 text-xs font-medium text-rose-400">{error}</p>
+              <p className="mt-2 text-xs font-medium text-[#FCEBED]">{error}</p>
             )}
           </form>
         )}
@@ -586,7 +764,7 @@ export function BackToTopButton() {
       type="button"
       onClick={() => scrollTo(0)}
       aria-label="Back to top"
-      className="fixed right-5 bottom-5 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full bg-indigo-600 text-white shadow-lg shadow-indigo-900/25 transition hover:bg-indigo-700 active:scale-95"
+      className="fixed right-5 bottom-5 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--sk-accent)] text-white shadow-lg transition hover:bg-[var(--sk-accent-hover)] active:scale-95"
     >
       <ArrowUp className="h-5 w-5" />
     </button>

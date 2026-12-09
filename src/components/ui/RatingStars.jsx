@@ -6,7 +6,8 @@ export function RatingStars({
   size = 'h-3.5 w-3.5',
   showCount = true,
 }) {
-  const hasReviews = reviewCount > 0 && rating !== null && rating !== undefined;
+  const hasReviews =
+    reviewCount > 0 && rating !== null && rating !== undefined;
 
   if (!hasReviews) {
     return (
@@ -18,7 +19,10 @@ export function RatingStars({
 
   return (
     <div className="inline-flex items-center gap-1.5">
-      <div className="flex items-center gap-0.5" aria-label={`Rated ${rating} out of 5`}>
+      <div
+        className="flex items-center gap-0.5"
+        aria-label={`Rated ${rating} out of 5`}
+      >
         {[1, 2, 3, 4, 5].map((star) => (
           <Star
             key={star}
@@ -35,7 +39,7 @@ export function RatingStars({
       </span>
       {showCount && (
         <span className="text-xs text-slate-500 dark:text-slate-400">
-          ({reviewCount} {reviewCount === 1 ? 'review' : 'reviews'})
+          ({reviewCount})
         </span>
       )}
     </div>
