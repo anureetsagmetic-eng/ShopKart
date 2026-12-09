@@ -84,31 +84,33 @@ export function CartPage() {
       ) : (
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-8">
-            <div className="rounded-2xl border border-indigo-200/80 bg-indigo-50/60 p-4 dark:border-indigo-900 dark:bg-indigo-950/40">
-              <div className="flex items-center gap-2 text-xs font-medium text-slate-700 sm:text-sm dark:text-slate-200">
-                <Truck className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+            <div className="rounded-2xl border border-slate-200 bg-slate-100/60 p-4 dark:border-slate-700 dark:bg-slate-800/60">
+              <div className="flex items-center gap-2 text-xs font-medium text-[var(--sk-text)] sm:text-sm">
+                <Truck className="h-4 w-4 text-[var(--sk-accent)]" />
                 {remaining > 0 ? (
                   <span>
                     Add <strong>{formatCurrency(remaining)}</strong> more for
                     FREE shipping!
                   </span>
                 ) : (
-                  <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+                  <span className="font-semibold text-[var(--sk-secondary)]">
                     You unlocked FREE standard shipping!
                   </span>
                 )}
               </div>
-              <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+              <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-100">
                 <div
-                  className={`h-full rounded-full transition-all duration-300 ${
-                    remaining === 0 ? 'bg-emerald-500' : 'bg-indigo-600'
-                  }`}
-                  style={{ width: `${progressPct}%` }}
+                  className="h-full rounded-full transition-all duration-300"
+                  style={{
+                    width: `${progressPct}%`,
+                    backgroundColor:
+                      remaining === 0 ? 'var(--sk-secondary)' : 'var(--sk-accent)',
+                  }}
                 />
               </div>
             </div>
 
-            <div className="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-2xs dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
+            <div className="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xs dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
               {items.map((item) => (
                 <div
                   key={item.id}
@@ -128,12 +130,12 @@ export function CartPage() {
                   <div className="flex flex-1 flex-col justify-between gap-3">
                     <div className="flex items-start justify-between gap-4">
                       <div>
-                        <span className="text-xs font-medium text-indigo-600 dark:text-indigo-400">
+                        <span className="text-xs font-medium text-[var(--sk-accent)]">
                           {item.category}
                         </span>
                         <Link
                           to={`/product/${item.id}`}
-                          className="block text-base font-bold text-slate-900 hover:text-indigo-600 dark:text-white"
+                          className="block text-base font-bold text-[var(--sk-text)] hover:text-[var(--sk-accent)]"
                         >
                           {item.name}
                         </Link>
@@ -161,7 +163,7 @@ export function CartPage() {
                             saveForLater(item.id);
                             showToast('Saved for later', { type: 'info' });
                           }}
-                          className="inline-flex items-center gap-1 text-slate-600 hover:text-indigo-600 dark:text-slate-400"
+                          className="inline-flex items-center gap-1 text-[var(--sk-text-muted)] hover:text-[var(--sk-accent)]"
                         >
                           <Bookmark className="h-3.5 w-3.5" />
                           Save for later
@@ -169,7 +171,7 @@ export function CartPage() {
                         <button
                           type="button"
                           onClick={() => removeFromCart(item.id)}
-                          className="inline-flex items-center gap-1 text-rose-600 hover:text-rose-700"
+                          className="inline-flex items-center gap-1 text-orange-500 hover:text-orange-600"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                           Remove
@@ -183,7 +185,7 @@ export function CartPage() {
           </div>
 
           <aside className="lg:col-span-4">
-            <div className="sticky top-24 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+            <div className="sticky top-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
               <h2 className="text-lg font-bold text-slate-900 dark:text-white">
                 Order Summary
               </h2>
@@ -196,19 +198,19 @@ export function CartPage() {
                     value={couponInput}
                     onChange={(e) => setCouponInput(e.target.value)}
                     placeholder="Coupon (WELCOME10)"
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pr-3 pl-8 text-xs text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="w-full rounded-xl border border-[var(--sk-border)] bg-[var(--sk-bg-alt)] py-2 pr-3 pl-8 text-xs text-[var(--sk-text)] outline-none focus:border-[var(--sk-accent)]"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                  className="rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-900 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
                 >
                   Apply
                 </button>
               </form>
 
               {appliedCoupon && (
-                <div className="mt-2 flex items-center justify-between rounded-lg bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                <div className="mt-2 flex items-center justify-between rounded-lg bg-emerald-600/10 px-3 py-1.5 text-xs font-medium text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-300">
                   <span>
                     {appliedCoupon.code} ({appliedCoupon.discountPercent}% off)
                   </span>
@@ -223,31 +225,31 @@ export function CartPage() {
               )}
 
               {couponError && (
-                <p className="mt-2 text-xs font-medium text-rose-600">
+                <p className="mt-2 text-xs font-medium text-orange-500">
                   {couponError}
                 </p>
               )}
 
               <div className="mt-5 space-y-2.5 border-t border-slate-200 pt-4 text-sm dark:border-slate-800">
-                <div className="flex justify-between text-slate-600 dark:text-slate-400">
+                <div className="flex justify-between text-slate-500 dark:text-slate-400">
                   <span>Subtotal</span>
                   <span className="font-medium text-slate-900 dark:text-white">
                     {formatCurrency(subtotal)}
                   </span>
                 </div>
                 {discountAmount > 0 && (
-                  <div className="flex justify-between text-emerald-700 dark:text-emerald-400">
+                  <div className="flex justify-between text-emerald-600 dark:text-emerald-400">
                     <span>Discount</span>
                     <span>-{formatCurrency(discountAmount)}</span>
                   </div>
                 )}
-                <div className="flex justify-between text-slate-600 dark:text-slate-400">
+                <div className="flex justify-between text-slate-500 dark:text-slate-400">
                   <span>Shipping</span>
                   <span className="font-medium text-slate-900 dark:text-white">
                     {shipping === 0 ? 'Free' : formatCurrency(shipping)}
                   </span>
                 </div>
-                <div className="flex justify-between text-slate-600 dark:text-slate-400">
+                <div className="flex justify-between text-slate-500 dark:text-slate-400">
                   <span>Estimated Tax (8%)</span>
                   <span className="font-medium text-slate-900 dark:text-white">
                     {formatCurrency(tax)}
@@ -261,7 +263,7 @@ export function CartPage() {
 
               <Link
                 to="/checkout"
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--sk-accent)] py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[var(--sk-accent-hover)]"
               >
                 Proceed to Checkout
                 <ArrowRight className="h-4 w-4" />
@@ -280,7 +282,7 @@ export function CartPage() {
             {savedForLater.map((item) => (
               <div
                 key={item.id}
-                className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-slate-900"
+                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-slate-900"
               >
                 <div className="flex gap-3">
                   <img
@@ -292,7 +294,7 @@ export function CartPage() {
                     <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
                       {item.name}
                     </p>
-                    <p className="mt-0.5 text-sm font-bold text-slate-700 dark:text-slate-300">
+                    <p className="mt-0.5 text-sm font-bold text-slate-900 dark:text-slate-300">
                       {formatCurrency(item.price)}
                     </p>
                   </div>
@@ -301,14 +303,14 @@ export function CartPage() {
                   <button
                     type="button"
                     onClick={() => moveSavedToCart(item.id)}
-                    className="flex-1 rounded-xl bg-slate-900 py-2 text-xs font-semibold text-white hover:bg-indigo-600 dark:bg-indigo-600"
+                    className="flex-1 rounded-xl bg-[var(--sk-accent)] py-2 text-xs font-semibold text-white hover:bg-[var(--sk-accent-hover)]"
                   >
                     Move to Cart
                   </button>
                   <button
                     type="button"
                     onClick={() => removeSavedItem(item.id)}
-                    className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:border-slate-700"
+                    className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-orange-500 hover:bg-orange-500/10 dark:border-slate-700"
                   >
                     Remove
                   </button>

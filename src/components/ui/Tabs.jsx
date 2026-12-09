@@ -16,8 +16,8 @@ export function Tabs({ tabs = [], activeTab, onChange }) {
               onClick={() => onChange(tab.id)}
               className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
                 isActive
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white'
+                  ? 'bg-[var(--sk-accent)] text-white shadow-2xs'
+                  : 'text-[var(--sk-text-muted)] hover:bg-[var(--sk-bg-alt)] hover:text-[var(--sk-text)]'
               }`}
             >
               {tab.label}

@@ -21,12 +21,15 @@ import { QuantityStepper } from '../components/ui/QuantityStepper';
 import { RatingStars } from '../components/ui/RatingStars';
 import { Skeleton } from '../components/ui/Skeleton';
 import { Tabs } from '../components/ui/Tabs';
+import { CHRISTMAS_COLLECTION_PRODUCTS } from '../campaigns/christmas/collection';
+import { applyChristmasDeal } from '../campaigns/christmas/deals';
 import { catalogProducts } from '../data/products';
 import { useAuth } from '../hooks/useAuth';
 import { useCart } from '../hooks/useCart';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useProducts } from '../hooks/useProducts';
 import { useRecentlyViewed } from '../hooks/useRecentlyViewed';
+import { useTheme } from '../hooks/useTheme';
 import { useToast } from '../hooks/useToast';
 import { useWishlist } from '../hooks/useWishlist';
 import { categoryToSlug, formatCurrency } from '../utils/formatCurrency';
@@ -50,6 +53,7 @@ export function ProductDetailPage() {
   const { isInWishlist, toggleWishlist } = useWishlist();
   const { user } = useAuth();
   const { recentIds, recordView } = useRecentlyViewed();
+  const { isChristmas } = useTheme();
   const { showToast } = useToast();
 
   const [isLoading, setIsLoading] = useState(true);
@@ -71,10 +75,14 @@ export function ProductDetailPage() {
   const [revError, setRevError] = useState('');
 
   const product = useMemo(() => {
-    const live = products.find((p) => String(p.id) === String(id));
+    const live =
+      products.find((p) => String(p.id) === String(id)) ||
+      (isChristmas
+        ? CHRISTMAS_COLLECTION_PRODUCTS.find((p) => String(p.id) === String(id))
+        : null);
     if (!live) return null;
     const enrichedStatic = catalogProducts.find((c) => c.id === live.id);
-    return {
+    const merged = {
       ...enrichedStatic,
       ...live,
       images: live.images?.length
@@ -86,7 +94,8 @@ export function ProductDetailPage() {
         Warranty: '1-Year Standard Warranty',
       },
     };
-  }, [products, id]);
+    return applyChristmasDeal(merged, isChristmas);
+  }, [products, id, isChristmas]);
 
   usePageMeta(
     product ? `${product.name} — ShopKart` : 'Product Not Found — ShopKart',
@@ -226,7 +235,7 @@ export function ProductDetailPage() {
                 setZoomPos({ x, y });
               }}
               onMouseLeave={() => setZoomPos(null)}
-              className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-slate-200/80 bg-slate-100 dark:border-slate-800 dark:bg-slate-900"
+              className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-900"
             >
               <img
                 src={activeImage}
@@ -245,8 +254,17 @@ export function ProductDetailPage() {
                 className="h-full w-full cursor-zoom-in object-cover transition-transform duration-150"
               />
               {product.badge && (
-                <span className="absolute top-4 left-4 rounded-full bg-indigo-600 px-3 py-1 text-xs font-bold text-white shadow-sm">
+                <span
+                  className={`absolute top-4 left-4 rounded-full px-3 py-1 text-xs font-bold text-white shadow-sm ${
+                    isChristmas ? 'bg-[#B91C2C]' : 'bg-blue-600'
+                  }`}
+                >
                   {product.badge}
+                </span>
+              )}
+              {product.isDemo && (
+                <span className="absolute top-4 right-4 rounded-full bg-[#176B45] px-3 py-1 text-xs font-bold text-white shadow-sm">
+                  Demo Seasonal Item
                 </span>
               )}
             </div>
@@ -260,8 +278,8 @@ export function ProductDetailPage() {
                   aria-label={`View image ${idx + 1}`}
                   className={`h-20 w-20 shrink-0 overflow-hidden rounded-2xl border-2 transition ${
                     activeImageIdx === idx
-                      ? 'border-indigo-600 ring-2 ring-indigo-600/20'
-                      : 'border-slate-200 opacity-75 hover:opacity-100 dark:border-slate-700'
+                      ? 'border-[var(--sk-accent)] ring-2 ring-[var(--sk-accent-soft)]'
+                      : 'border-[var(--sk-border)] opacity-75 hover:opacity-100'
                   }`}
                 >
                   <img
@@ -280,7 +298,7 @@ export function ProductDetailPage() {
           {/* Product Details */}
           <div className="flex flex-col justify-between space-y-6 lg:col-span-6">
             <div>
-              <span className="inline-block rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">
+              <span className="inline-block rounded-full bg-[var(--sk-accent-soft)] px-3 py-1 text-xs font-bold text-[var(--sk-accent-text)]">
                 {product.category}
               </span>
 
@@ -308,13 +326,13 @@ export function ProductDetailPage() {
                 </p>
               </div>
 
-              <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="mt-4 text-sm leading-relaxed text-slate-500 dark:text-slate-300">
                 {product.description}
               </p>
 
               {/* Color selector */}
               <div className="mt-5">
-                <span className="text-xs font-bold tracking-wide text-slate-700 uppercase dark:text-slate-300">
+                <span className="text-xs font-bold tracking-wide text-slate-900 uppercase dark:text-slate-300">
                   Finish: {selectedColor}
                 </span>
                 <div className="mt-2 flex items-center gap-2.5">
@@ -328,8 +346,8 @@ export function ProductDetailPage() {
                       style={{ backgroundColor: c.hex }}
                       className={`h-8 w-8 rounded-full border-2 transition ${
                         selectedColor === c.name
-                          ? 'scale-110 border-indigo-600 ring-2 ring-indigo-600/30'
-                          : 'border-white shadow-xs dark:border-slate-700'
+                          ? 'scale-110 border-[var(--sk-accent)] ring-2 ring-[var(--sk-accent-soft)]'
+                          : 'border-white shadow-xs'
                       }`}
                     />
                   ))}
@@ -339,7 +357,7 @@ export function ProductDetailPage() {
               {/* Size selector for Fashion */}
               {product.category === 'Fashion' && (
                 <div className="mt-5">
-                  <span className="text-xs font-bold tracking-wide text-slate-700 uppercase dark:text-slate-300">
+                  <span className="text-xs font-bold tracking-wide text-slate-900 uppercase dark:text-slate-300">
                     Size: {selectedSize}
                   </span>
                   <div className="mt-2 flex flex-wrap gap-2">
@@ -351,8 +369,8 @@ export function ProductDetailPage() {
                         onClick={() => setSelectedSize(sz)}
                         className={`h-10 min-w-11 rounded-xl border px-3 text-xs font-bold transition ${
                           selectedSize === sz
-                            ? 'border-indigo-600 bg-indigo-600 text-white'
-                            : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                            ? 'border-[var(--sk-accent)] bg-[var(--sk-accent)] text-white'
+                            : 'border-[var(--sk-border)] bg-white text-[var(--sk-text)] hover:bg-[var(--sk-bg-alt)]'
                         }`}
                       >
                         {sz}
@@ -367,13 +385,13 @@ export function ProductDetailPage() {
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold">
                     {isOutOfStock ? (
-                      <span className="text-rose-600">Out of Stock</span>
+                      <span className="text-orange-500">Out of Stock</span>
                     ) : product.stock <= 3 ? (
-                      <span className="text-rose-600">
+                      <span className="text-orange-500">
                         Only {product.stock} left!
                       </span>
                     ) : (
-                      <span className="text-emerald-700 dark:text-emerald-400">
+                      <span className="text-emerald-600 dark:text-emerald-400">
                         In Stock · Ships today
                       </span>
                     )}
@@ -397,8 +415,8 @@ export function ProductDetailPage() {
                     onClick={handleAddToCart}
                     className={`inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition active:scale-[0.98] ${
                       isOutOfStock
-                        ? 'cursor-not-allowed bg-slate-300 text-slate-600 dark:bg-slate-800'
-                        : 'bg-slate-900 hover:bg-indigo-600 dark:bg-indigo-600 dark:hover:bg-indigo-500'
+                        ? 'cursor-not-allowed bg-slate-300 text-slate-500'
+                        : 'bg-[var(--sk-accent)] hover:bg-[var(--sk-accent-hover)]'
                     }`}
                   >
                     <ShoppingCart className="h-4 w-4" />
@@ -409,7 +427,11 @@ export function ProductDetailPage() {
                     type="button"
                     disabled={isOutOfStock}
                     onClick={handleBuyNow}
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 py-3.5 text-sm font-semibold text-slate-950 shadow-sm transition hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-50"
+                    className={`inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold shadow-sm transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                      isChristmas
+                        ? 'bg-[#176B45] text-white hover:bg-[#104B32]'
+                        : 'bg-orange-500 text-slate-950 hover:bg-orange-600'
+                    }`}
                   >
                     <Zap className="h-4 w-4" />
                     Buy Now
@@ -424,12 +446,12 @@ export function ProductDetailPage() {
                     }
                     className={`inline-flex items-center justify-center rounded-xl border px-4 py-3.5 transition ${
                       wishlisted
-                        ? 'border-rose-200 bg-rose-50 text-rose-600 dark:border-rose-900 dark:bg-rose-950/60'
-                        : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                        ? 'border-orange-500/40 bg-orange-500/10 text-orange-500 dark:border-rose-900 dark:bg-rose-950/60'
+                        : 'border-slate-200 bg-white text-slate-900 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
                     }`}
                   >
                     <Heart
-                      className={`h-5 w-5 ${wishlisted ? 'fill-rose-500' : ''}`}
+                      className={`h-5 w-5 ${wishlisted ? 'fill-orange-500' : ''}`}
                     />
                   </button>
                 </div>
@@ -438,10 +460,10 @@ export function ProductDetailPage() {
               {/* Delivery Pincode Checker */}
               <form
                 onSubmit={handlePincodeCheck}
-                className="mt-6 rounded-2xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
+                className="mt-6 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
               >
-                <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-300">
-                  <MapPin className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
+                <label className="flex items-center gap-1.5 text-xs font-bold text-[var(--sk-text)]">
+                  <MapPin className="h-3.5 w-3.5 text-[var(--sk-accent)]" />
                   Check Delivery Availability
                 </label>
                 <div className="mt-2 flex gap-2">
@@ -450,17 +472,17 @@ export function ProductDetailPage() {
                     value={pincode}
                     onChange={(e) => setPincode(e.target.value)}
                     placeholder="Enter PIN / ZIP code (e.g. 94103)"
-                    className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="flex-1 rounded-xl border border-[var(--sk-border)] bg-[var(--sk-bg-alt)] px-3 py-2 text-xs text-[var(--sk-text)] outline-none focus:border-[var(--sk-accent)]"
                   />
                   <button
                     type="submit"
-                    className="rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-600 dark:bg-indigo-600"
+                    className="rounded-xl bg-[var(--sk-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--sk-accent-hover)]"
                   >
                     Check
                   </button>
                 </div>
                 {pincodeResult && (
-                  <p className="mt-2 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                  <p className="mt-2 text-xs font-medium text-emerald-600 dark:text-emerald-400">
                     {pincodeResult}
                   </p>
                 )}
@@ -471,7 +493,7 @@ export function ProductDetailPage() {
       </div>
 
       {/* Tabs Section */}
-      <section className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-2xs sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8 dark:border-slate-800 dark:bg-slate-900">
         <Tabs
           activeTab={activeTab}
           onChange={setActiveTab}
@@ -485,7 +507,7 @@ export function ProductDetailPage() {
 
         <div className="mt-6">
           {activeTab === 'description' && (
-            <div className="max-w-3xl space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            <div className="max-w-3xl space-y-3 text-sm leading-relaxed text-slate-500 dark:text-slate-300">
               <p>{product.description}</p>
               <p>
                 Every ShopKart item undergoes multi-point quality inspection and
@@ -502,10 +524,10 @@ export function ProductDetailPage() {
                   key={key}
                   className="flex justify-between rounded-xl bg-slate-50 px-4 py-3 text-sm dark:bg-slate-800/60"
                 >
-                  <dt className="font-semibold text-slate-700 dark:text-slate-300">
+                  <dt className="font-semibold text-slate-900 dark:text-slate-300">
                     {key}
                   </dt>
-                  <dd className="text-slate-600 dark:text-slate-400">{val}</dd>
+                  <dd className="text-slate-500 dark:text-slate-400">{val}</dd>
                 </div>
               ))}
             </dl>
@@ -534,8 +556,8 @@ export function ProductDetailPage() {
                       <Star
                         className={`h-5 w-5 ${
                           star <= (revHover || revRating)
-                            ? 'fill-amber-400 text-amber-400'
-                            : 'text-slate-300 dark:text-slate-700'
+                            ? 'fill-orange-500 text-orange-500'
+                            : 'text-slate-300 dark:text-slate-900'
                         }`}
                       />
                     </button>
@@ -546,21 +568,21 @@ export function ProductDetailPage() {
                   value={revAuthor}
                   onChange={(e) => setRevAuthor(e.target.value)}
                   placeholder="Your name"
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="w-full rounded-xl border border-[var(--sk-border)] px-3 py-2 text-sm text-[var(--sk-text)] outline-none focus:border-[var(--sk-accent)]"
                 />
                 <textarea
                   rows={3}
                   value={revComment}
                   onChange={(e) => setRevComment(e.target.value)}
                   placeholder="Share your experience..."
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="w-full rounded-xl border border-[var(--sk-border)] px-3 py-2 text-sm text-[var(--sk-text)] outline-none focus:border-[var(--sk-accent)]"
                 />
                 {revError && (
-                  <p className="text-xs font-medium text-rose-600">{revError}</p>
+                  <p className="text-xs font-medium text-[var(--sk-promo)]">{revError}</p>
                 )}
                 <button
                   type="submit"
-                  className="w-full rounded-xl bg-indigo-600 py-2.5 text-xs font-semibold text-white hover:bg-indigo-700"
+                  className="w-full rounded-xl bg-[var(--sk-accent)] py-2.5 text-xs font-semibold text-white hover:bg-[var(--sk-accent-hover)]"
                 >
                   Submit Review
                 </button>
@@ -568,14 +590,14 @@ export function ProductDetailPage() {
 
               <div className="space-y-4 md:col-span-7">
                 {reviews.length === 0 ? (
-                  <p className="text-sm text-slate-600 dark:text-slate-400">
+                  <p className="text-sm text-slate-500 dark:text-slate-400">
                     No reviews yet. Be the first to review {product.name}!
                   </p>
                 ) : (
                   reviews.map((rev) => (
                     <div
                       key={rev.id}
-                      className="rounded-2xl border border-slate-200/80 p-4 dark:border-slate-800"
+                      className="rounded-2xl border border-slate-200 p-4 dark:border-slate-800"
                     >
                       <div className="flex items-center justify-between">
                         <span className="text-sm font-bold text-slate-900 dark:text-white">
@@ -591,13 +613,13 @@ export function ProductDetailPage() {
                             key={s}
                             className={`h-3.5 w-3.5 ${
                               s <= rev.rating
-                                ? 'fill-amber-400 text-amber-400'
-                                : 'text-slate-200 dark:text-slate-700'
+                                ? 'fill-orange-500 text-orange-500'
+                                : 'text-slate-200 dark:text-slate-900'
                             }`}
                           />
                         ))}
                       </div>
-                      <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+                      <p className="mt-2 text-sm text-slate-500 dark:text-slate-300">
                         {rev.comment}
                       </p>
                     </div>
@@ -609,32 +631,32 @@ export function ProductDetailPage() {
 
           {activeTab === 'shipping' && (
             <div className="grid gap-4 sm:grid-cols-3">
-              <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
-                <Truck className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
-                <h4 className="mt-2 text-sm font-bold text-slate-900 dark:text-white">
+              <div className="rounded-2xl bg-[var(--sk-bg-alt)] p-4">
+                <Truck className="h-5 w-5 text-[var(--sk-accent)]" />
+                <h4 className="mt-2 text-sm font-bold text-[var(--sk-text)]">
                   Fast Dispatch
                 </h4>
-                <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                <p className="mt-1 text-xs text-[var(--sk-text-muted)]">
                   Orders placed before 4 PM ship the same business day. Free
                   shipping over $50.
                 </p>
               </div>
-              <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
-                <RotateCcw className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
-                <h4 className="mt-2 text-sm font-bold text-slate-900 dark:text-white">
+              <div className="rounded-2xl bg-[var(--sk-bg-alt)] p-4">
+                <RotateCcw className="h-5 w-5 text-[var(--sk-accent)]" />
+                <h4 className="mt-2 text-sm font-bold text-[var(--sk-text)]">
                   30-Day Free Returns
                 </h4>
-                <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                <p className="mt-1 text-xs text-[var(--sk-text-muted)]">
                   Return unused items in original packaging within 30 days for
                   a full refund.
                 </p>
               </div>
-              <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
-                <ShieldCheck className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
-                <h4 className="mt-2 text-sm font-bold text-slate-900 dark:text-white">
+              <div className="rounded-2xl bg-[var(--sk-bg-alt)] p-4">
+                <ShieldCheck className="h-5 w-5 text-[var(--sk-accent)]" />
+                <h4 className="mt-2 text-sm font-bold text-[var(--sk-text)]">
                   Buyer Protection
                 </h4>
-                <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                <p className="mt-1 text-xs text-[var(--sk-text-muted)]">
                   All products include verified manufacturer warranty coverage.
                 </p>
               </div>
@@ -670,7 +692,7 @@ export function ProductDetailPage() {
           type="button"
           disabled={isOutOfStock}
           onClick={handleAddToCart}
-          className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm disabled:bg-slate-300"
+          className="inline-flex items-center gap-2 rounded-xl bg-[var(--sk-accent)] px-6 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[var(--sk-accent-hover)] disabled:bg-slate-300"
         >
           <Check className="h-4 w-4" />
           {isOutOfStock ? 'Out of Stock' : 'Add to Cart'}

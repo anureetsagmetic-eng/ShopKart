@@ -83,14 +83,14 @@ export function AuthPage() {
 
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-1 items-center px-4 py-10 sm:px-6 lg:px-8">
-      <div className="grid w-full overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm lg:grid-cols-12 dark:border-slate-800 dark:bg-slate-900">
+      <div className="grid w-full overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm lg:grid-cols-12 dark:border-slate-800 dark:bg-slate-900">
         {/* Left: Form */}
         <div className="p-6 sm:p-10 lg:col-span-6">
           <div className="mb-6">
             <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
               {mode === 'login' ? 'Welcome back' : 'Create your account'}
             </h1>
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
               {mode === 'login'
                 ? 'Sign in to access your orders, addresses, and saved wishlist.'
                 : 'Join ShopKart for faster checkout and personalized picks.'}
@@ -103,7 +103,7 @@ export function AuthPage() {
               className={`rounded-lg py-2 text-center text-sm font-semibold transition ${
                 mode === 'login'
                   ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-900 dark:text-white'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400'
+                  : 'text-slate-500 hover:text-slate-900 dark:text-slate-400'
               }`}
             >
               Log In
@@ -113,7 +113,7 @@ export function AuthPage() {
               className={`rounded-lg py-2 text-center text-sm font-semibold transition ${
                 mode === 'signup'
                   ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-900 dark:text-white'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400'
+                  : 'text-slate-500 hover:text-slate-900 dark:text-slate-400'
               }`}
             >
               Sign Up
@@ -123,7 +123,7 @@ export function AuthPage() {
           <form onSubmit={handleSubmit} className="space-y-4">
             {mode === 'signup' && (
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">
+                <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                   Full Name
                 </label>
                 <div className="relative mt-1.5">
@@ -133,14 +133,14 @@ export function AuthPage() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Alex Johnson"
-                    className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pr-4 pl-10 text-sm text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="w-full rounded-xl border border-[var(--sk-border)] bg-white py-2.5 pr-4 pl-10 text-sm text-[var(--sk-text)] outline-none focus:border-[var(--sk-accent)] focus:ring-2 focus:ring-[var(--sk-accent-soft)]"
                   />
                 </div>
               </div>
             )}
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">
+              <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                 Email Address
               </label>
               <div className="relative mt-1.5">
@@ -150,13 +150,13 @@ export function AuthPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pr-4 pl-10 text-sm text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="w-full rounded-xl border border-[var(--sk-border)] bg-white py-2.5 pr-4 pl-10 text-sm text-[var(--sk-text)] outline-none focus:border-[var(--sk-accent)] focus:ring-2 focus:ring-[var(--sk-accent-soft)]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">
+              <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                 Password
               </label>
               <div className="relative mt-1.5">
@@ -166,13 +166,13 @@ export function AuthPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="At least 6 characters"
-                  className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pr-10 pl-10 text-sm text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="w-full rounded-xl border border-[var(--sk-border)] bg-white py-2.5 pr-10 pl-10 text-sm text-[var(--sk-text)] outline-none focus:border-[var(--sk-accent)] focus:ring-2 focus:ring-[var(--sk-accent-soft)]"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute top-1/2 right-3 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                  className="absolute top-1/2 right-3 -translate-y-1/2 text-slate-400 hover:text-slate-500"
                 >
                   {showPassword ? (
                     <EyeOff className="h-4 w-4" />
@@ -184,43 +184,43 @@ export function AuthPage() {
             </div>
 
             {error && (
-              <div className="rounded-xl bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
+              <div className="rounded-xl bg-orange-500/10 px-3.5 py-2.5 text-xs font-medium text-orange-600">
                 {error}
               </div>
             )}
 
             <button
               type="submit"
-              className="w-full rounded-xl bg-indigo-600 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 active:scale-[0.99]"
+              className="w-full rounded-xl bg-[var(--sk-accent)] py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[var(--sk-accent-hover)] active:scale-[0.99]"
             >
               {mode === 'login' ? 'Log In' : 'Create Account'}
             </button>
           </form>
 
           <div className="my-5 flex items-center gap-3 text-xs text-slate-400">
-            <span className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
+            <span className="h-px flex-1 bg-slate-100 dark:bg-slate-800" />
             <span>or continue with</span>
-            <span className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
+            <span className="h-px flex-1 bg-slate-100 dark:bg-slate-800" />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <button
               type="button"
               onClick={() => handleSocialMock('Google')}
-              className="rounded-xl border border-slate-200 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+              className="rounded-xl border border-slate-200 py-2.5 text-xs font-semibold text-slate-900 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
             >
               Google
             </button>
             <button
               type="button"
               onClick={() => handleSocialMock('Apple')}
-              className="rounded-xl border border-slate-200 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+              className="rounded-xl border border-slate-200 py-2.5 text-xs font-semibold text-slate-900 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
             >
               Apple
             </button>
           </div>
 
-          <div className="mt-5 border-t border-slate-100 pt-5 dark:border-slate-800">
+          <div className="mt-5 border-t border-slate-200/70 pt-5 dark:border-slate-800">
             <button
               type="button"
               onClick={() => {
@@ -228,9 +228,9 @@ export function AuthPage() {
                 showToast('Signed in as Store Admin');
                 navigate('/admin');
               }}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 py-2.5 text-xs font-semibold text-slate-900 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
             >
-              <Shield className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+              <Shield className="h-4 w-4 text-[var(--sk-accent)]" />
               Demo Admin Sign In (Manage Store)
             </button>
           </div>
@@ -245,7 +245,7 @@ export function AuthPage() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 to-transparent" />
           <div className="relative z-10 text-white">
-            <span className="inline-block rounded-full bg-indigo-500/30 px-3 py-1 text-xs font-semibold text-indigo-200 backdrop-blur-xs">
+            <span className="inline-block rounded-full bg-slate-1000/30 px-3 py-1 text-xs font-semibold text-slate-100 backdrop-blur-xs">
               ShopKart Membership
             </span>
             <h2 className="mt-3 text-2xl font-bold leading-snug">

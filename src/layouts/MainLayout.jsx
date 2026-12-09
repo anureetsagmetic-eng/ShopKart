@@ -5,6 +5,7 @@ import { CartDrawer } from '../components/CartDrawer';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
 import { BackToTopButton } from '../components/StorefrontSections';
+import { SeasonalDecorations } from '../components/campaigns/SeasonalDecorations';
 import { ToastContainer } from '../components/ui/ToastContainer';
 import { useLenis } from '../hooks/useLenis';
 
@@ -17,7 +18,8 @@ export function MainLayout() {
   }, [location.pathname, scrollTo]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 dark:bg-slate-950">
+    <div className="flex min-h-screen flex-col bg-[var(--sk-bg)] text-[var(--sk-text)]">
+      <SeasonalDecorations />
       <AnnouncementBar />
       <Header />
       <div

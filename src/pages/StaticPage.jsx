@@ -94,14 +94,14 @@ export function StaticPage({ type = 'about' }) {
         <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
           {meta.title}
         </h1>
-        <p className="mt-2 text-sm text-slate-600 sm:text-base dark:text-slate-400">
+        <p className="mt-2 text-sm text-slate-500 sm:text-base dark:text-slate-400">
           {meta.subtitle}
         </p>
       </div>
 
       {type === 'about' && (
         <div className="space-y-8">
-          <div className="rounded-3xl border border-slate-200/80 bg-white p-6 leading-relaxed text-slate-600 shadow-2xs sm:p-8 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 leading-relaxed text-slate-500 shadow-2xs sm:p-8 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
             <p>
               ShopKart was founded with a simple goal: bring together
               dependable electronics, timeless wardrobe staples, clean beauty,
@@ -112,9 +112,9 @@ export function StaticPage({ type = 'about' }) {
               everyday utility, and honest pricing—backed by 30-day free returns
               and responsive human support.
             </p>
-            <div className="mt-8 grid grid-cols-3 gap-4 border-t border-slate-100 pt-6 text-center dark:border-slate-800">
+            <div className="mt-8 grid grid-cols-3 gap-4 border-t border-slate-200/70 pt-6 text-center dark:border-slate-800">
               <div>
-                <p className="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">
+                <p className="text-2xl font-extrabold text-[var(--sk-accent)]">
                   70+
                 </p>
                 <p className="text-xs font-medium text-slate-500">
@@ -122,7 +122,7 @@ export function StaticPage({ type = 'about' }) {
                 </p>
               </div>
               <div>
-                <p className="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">
+                <p className="text-2xl font-extrabold text-[var(--sk-accent)]">
                   50k+
                 </p>
                 <p className="text-xs font-medium text-slate-500">
@@ -130,7 +130,7 @@ export function StaticPage({ type = 'about' }) {
                 </p>
               </div>
               <div>
-                <p className="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">
+                <p className="text-2xl font-extrabold text-[var(--sk-accent)]">
                   30-Day
                 </p>
                 <p className="text-xs font-medium text-slate-500">
@@ -142,7 +142,7 @@ export function StaticPage({ type = 'about' }) {
 
           <Link
             to="/shop"
-            className="inline-flex rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700"
+            className="inline-flex rounded-xl bg-[var(--sk-accent)] px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[var(--sk-accent-hover)]"
           >
             Explore the Catalog
           </Link>
@@ -152,9 +152,9 @@ export function StaticPage({ type = 'about' }) {
       {type === 'contact' && (
         <div className="grid gap-8 md:grid-cols-12">
           <div className="space-y-4 md:col-span-5">
-            <div className="rounded-2xl border border-slate-200/80 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
               <div className="flex items-center gap-3">
-                <Mail className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
+                <Mail className="h-5 w-5 text-[var(--sk-accent)]" />
                 <div>
                   <p className="text-xs font-semibold text-slate-500">Email</p>
                   <p className="text-sm font-bold text-slate-900 dark:text-white">
@@ -163,9 +163,9 @@ export function StaticPage({ type = 'about' }) {
                 </div>
               </div>
             </div>
-            <div className="rounded-2xl border border-slate-200/80 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
               <div className="flex items-center gap-3">
-                <Phone className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
+                <Phone className="h-5 w-5 text-[var(--sk-accent)]" />
                 <div>
                   <p className="text-xs font-semibold text-slate-500">Phone</p>
                   <p className="text-sm font-bold text-slate-900 dark:text-white">
@@ -174,9 +174,9 @@ export function StaticPage({ type = 'about' }) {
                 </div>
               </div>
             </div>
-            <div className="rounded-2xl border border-slate-200/80 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
               <div className="flex items-center gap-3">
-                <MapPin className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
+                <MapPin className="h-5 w-5 text-[var(--sk-accent)]" />
                 <div>
                   <p className="text-xs font-semibold text-slate-500">
                     Headquarters
@@ -189,21 +189,21 @@ export function StaticPage({ type = 'about' }) {
             </div>
           </div>
 
-          <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-2xs md:col-span-7 dark:border-slate-800 dark:bg-slate-900">
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-2xs md:col-span-7 dark:border-slate-800 dark:bg-slate-900">
             {sent ? (
               <div className="flex flex-col items-center py-8 text-center">
                 <CheckCircle2 className="h-12 w-12 text-emerald-500" />
                 <h2 className="mt-3 text-lg font-bold text-slate-900 dark:text-white">
                   Message Received
                 </h2>
-                <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                   Thanks for reaching out! Our team will reply within 1
                   business day.
                 </p>
                 <button
                   type="button"
                   onClick={() => setSent(false)}
-                  className="mt-5 rounded-xl bg-indigo-600 px-5 py-2.5 text-xs font-semibold text-white"
+                  className="mt-5 rounded-xl bg-[var(--sk-accent)] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[var(--sk-accent-hover)]"
                 >
                   Send Another Message
                 </button>
@@ -211,7 +211,7 @@ export function StaticPage({ type = 'about' }) {
             ) : (
               <form onSubmit={handleContactSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-400">
+                  <label className="block text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">
                     Name
                   </label>
                   <input
@@ -219,11 +219,11 @@ export function StaticPage({ type = 'about' }) {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Alex Johnson"
-                    className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="mt-1.5 w-full rounded-xl border border-[var(--sk-border)] bg-white px-3.5 py-2.5 text-sm text-[var(--sk-text)] outline-none focus:border-[var(--sk-accent)]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-400">
+                  <label className="block text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">
                     Email
                   </label>
                   <input
@@ -231,11 +231,11 @@ export function StaticPage({ type = 'about' }) {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="mt-1.5 w-full rounded-xl border border-[var(--sk-border)] bg-white px-3.5 py-2.5 text-sm text-[var(--sk-text)] outline-none focus:border-[var(--sk-accent)]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-400">
+                  <label className="block text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">
                     Message
                   </label>
                   <textarea
@@ -243,15 +243,15 @@ export function StaticPage({ type = 'about' }) {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="How can we help?"
-                    className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="mt-1.5 w-full rounded-xl border border-[var(--sk-border)] bg-white px-3.5 py-2.5 text-sm text-[var(--sk-text)] outline-none focus:border-[var(--sk-accent)]"
                   />
                 </div>
                 {error && (
-                  <p className="text-xs font-medium text-rose-600">{error}</p>
+                  <p className="text-xs font-medium text-[var(--sk-promo)]">{error}</p>
                 )}
                 <button
                   type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 py-3 text-sm font-semibold text-white hover:bg-indigo-700"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--sk-accent)] py-3 text-sm font-semibold text-white hover:bg-[var(--sk-accent-hover)]"
                 >
                   <Send className="h-4 w-4" />
                   Send Message
@@ -267,7 +267,7 @@ export function StaticPage({ type = 'about' }) {
       {(type === 'shipping-returns' ||
         type === 'privacy' ||
         type === 'terms') && (
-        <div className="space-y-4 rounded-3xl border border-slate-200/80 bg-white p-6 text-sm leading-relaxed text-slate-600 shadow-2xs sm:p-8 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+        <div className="space-y-4 rounded-3xl border border-slate-200 bg-white p-6 text-sm leading-relaxed text-slate-500 shadow-2xs sm:p-8 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
           {type === 'shipping-returns' && (
             <>
               <h2 className="text-lg font-bold text-slate-900 dark:text-white">

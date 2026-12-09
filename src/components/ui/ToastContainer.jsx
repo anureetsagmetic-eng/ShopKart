@@ -3,10 +3,10 @@ import { useToast } from '../../hooks/useToast';
 
 const STYLES = {
   success:
-    'border-emerald-200 bg-white text-slate-900 dark:border-emerald-800 dark:bg-slate-900 dark:text-slate-100',
+    'border-slate-200 bg-white text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-50',
   error:
-    'border-rose-200 bg-white text-slate-900 dark:border-rose-800 dark:bg-slate-900 dark:text-slate-100',
-  info: 'border-indigo-200 bg-white text-slate-900 dark:border-indigo-800 dark:bg-slate-900 dark:text-slate-100',
+    'border-orange-500/40 bg-white text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-50',
+  info: 'border-slate-200 bg-white text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-50',
 };
 
 export function ToastContainer() {
@@ -24,23 +24,23 @@ export function ToastContainer() {
         <div
           key={toast.id}
           role="status"
-          className={`pointer-events-auto flex items-center gap-2.5 rounded-2xl border px-4 py-3 text-sm font-medium shadow-lg ${
+          className={`pointer-events-auto flex items-center gap-2.5 rounded-2xl border px-4 py-3 text-sm font-medium shadow-(--shadow-elevated) ${
             STYLES[toast.type] || STYLES.success
           }`}
         >
           {toast.type === 'error' ? (
-            <AlertCircle className="h-4 w-4 shrink-0 text-rose-500" />
+            <AlertCircle className="h-4 w-4 shrink-0 text-orange-500" />
           ) : toast.type === 'info' ? (
-            <Info className="h-4 w-4 shrink-0 text-indigo-500" />
+            <Info className="h-4 w-4 shrink-0 text-[var(--sk-accent)]" />
           ) : (
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
           )}
           <span className="flex-1">{toast.message}</span>
           <button
             type="button"
             onClick={() => removeToast(toast.id)}
             aria-label="Dismiss notification"
-            className="rounded-md p-0.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+            className="rounded-md p-0.5 text-slate-500 hover:text-slate-900 dark:hover:text-white"
           >
             <X className="h-3.5 w-3.5" />
           </button>

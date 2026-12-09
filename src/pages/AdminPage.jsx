@@ -35,15 +35,15 @@ function AdminDashboardView() {
   return (
     <div className="space-y-8">
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
           <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
             Total Revenue
           </span>
-          <p className="mt-1 text-2xl font-bold text-indigo-600 dark:text-indigo-400">
+          <p className="mt-1 text-2xl font-bold text-[var(--sk-accent)]">
             {formatCurrency(totalRevenue)}
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
           <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
             Total Orders
           </span>
@@ -51,7 +51,7 @@ function AdminDashboardView() {
             {orders.length}
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
           <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
             Catalog Products
           </span>
@@ -59,32 +59,32 @@ function AdminDashboardView() {
             {products.length}
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
           <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
             Low / Out of Stock
           </span>
-          <p className="mt-1 text-2xl font-bold text-rose-600">
+          <p className="mt-1 text-2xl font-bold text-orange-500">
             {lowStockCount}
           </p>
         </div>
       </div>
 
       {/* Category Distribution Chart */}
-      <section className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
         <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white">
-          <BarChart3 className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
+          <BarChart3 className="h-5 w-5 text-[var(--sk-accent)]" />
           Catalog by Category
         </h2>
         <div className="mt-5 space-y-3">
           {categoryStats.map((cat) => (
             <div key={cat.name} className="space-y-1">
-              <div className="flex justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <div className="flex justify-between text-xs font-semibold text-slate-900 dark:text-slate-300">
                 <span>{cat.name}</span>
                 <span>{cat.count} products</span>
               </div>
               <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                 <div
-                  className="h-full rounded-full bg-indigo-600 transition-all duration-300"
+                  className="h-full rounded-full bg-[var(--sk-accent)] transition-all duration-300"
                   style={{ width: `${Math.round((cat.count / maxCount) * 100)}%` }}
                 />
               </div>
@@ -168,7 +168,7 @@ function AdminProductsView() {
             resetProducts();
             showToast('Catalog reset to defaults', { type: 'info' });
           }}
-          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-900 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           Reset Default Catalog
@@ -179,10 +179,10 @@ function AdminProductsView() {
         <section className="lg:col-span-4">
           <form
             onSubmit={handleAdd}
-            className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900"
+            className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900"
           >
             <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white">
-              <Plus className="h-5 w-5 text-indigo-600" />
+              <Plus className="h-5 w-5 text-[var(--sk-accent)]" />
               Add Product
             </h2>
             <div className="mt-4 space-y-3">
@@ -191,7 +191,7 @@ function AdminProductsView() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Product Name *"
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="w-full rounded-xl border border-[var(--sk-border)] px-3.5 py-2.5 text-sm text-[var(--sk-text)] outline-none focus:border-[var(--sk-accent)]"
               />
               <div className="grid grid-cols-2 gap-2">
                 <input
@@ -200,7 +200,7 @@ function AdminProductsView() {
                   value={price}
                   onChange={(e) => setPrice(e.target.value)}
                   placeholder="Price ($) *"
-                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="w-full rounded-xl border border-[var(--sk-border)] px-3.5 py-2.5 text-sm text-[var(--sk-text)] outline-none focus:border-[var(--sk-accent)]"
                 />
                 <input
                   type="number"
@@ -208,7 +208,7 @@ function AdminProductsView() {
                   value={originalPrice}
                   onChange={(e) => setOriginalPrice(e.target.value)}
                   placeholder="Old Price ($)"
-                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="w-full rounded-xl border border-[var(--sk-border)] px-3.5 py-2.5 text-sm text-[var(--sk-text)] outline-none focus:border-[var(--sk-accent)]"
                 />
               </div>
               <div className="grid grid-cols-2 gap-2">
@@ -231,7 +231,7 @@ function AdminProductsView() {
                   value={stock}
                   onChange={(e) => setStock(e.target.value)}
                   placeholder="Stock"
-                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="w-full rounded-xl border border-[var(--sk-border)] px-3.5 py-2.5 text-sm text-[var(--sk-text)] outline-none focus:border-[var(--sk-accent)]"
                 />
               </div>
               <select
@@ -249,21 +249,21 @@ function AdminProductsView() {
                 value={image}
                 onChange={(e) => setImage(e.target.value)}
                 placeholder="Image URL (optional)"
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="w-full rounded-xl border border-[var(--sk-border)] px-3.5 py-2.5 text-sm text-[var(--sk-text)] outline-none focus:border-[var(--sk-accent)]"
               />
               <textarea
                 rows={2}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Description (optional)"
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="w-full rounded-xl border border-[var(--sk-border)] px-3.5 py-2.5 text-sm text-[var(--sk-text)] outline-none focus:border-[var(--sk-accent)]"
               />
               {error && (
-                <p className="text-xs font-medium text-rose-600">{error}</p>
+                <p className="text-xs font-medium text-[var(--sk-promo)]">{error}</p>
               )}
               <button
                 type="submit"
-                className="w-full rounded-xl bg-indigo-600 py-3 text-sm font-semibold text-white hover:bg-indigo-700"
+                className="w-full rounded-xl bg-[var(--sk-accent)] py-3 text-sm font-semibold text-white hover:bg-[var(--sk-accent-hover)]"
               >
                 Add Product
               </button>
@@ -272,14 +272,14 @@ function AdminProductsView() {
         </section>
 
         <section className="lg:col-span-8">
-          <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xs dark:border-slate-800 dark:bg-slate-900">
             <div className="border-b border-slate-200 px-6 py-4 dark:border-slate-800">
               <h2 className="text-lg font-bold text-slate-900 dark:text-white">
                 Products ({products.length})
               </h2>
             </div>
 
-            <div className="divide-y divide-slate-100 dark:divide-slate-800">
+            <div className="divide-y divide-slate-200/70 dark:divide-slate-800">
               {products.map((product) => (
                 <div
                   key={product.id}
@@ -298,7 +298,7 @@ function AdminProductsView() {
                       <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-slate-500">
                         <span>{product.category}</span>
                         <span>·</span>
-                        <span className="font-bold text-slate-800 dark:text-slate-200">
+                        <span className="font-bold text-slate-900 dark:text-slate-200">
                           {formatCurrency(product.price)}
                         </span>
                         <span>·</span>
@@ -311,7 +311,7 @@ function AdminProductsView() {
                     <button
                       type="button"
                       onClick={() => setEditingProduct({ ...product })}
-                      className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200"
+                      className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-900 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200"
                     >
                       <Edit3 className="h-3.5 w-3.5" />
                       Edit
@@ -322,7 +322,7 @@ function AdminProductsView() {
                         deleteProduct(product.id);
                         showToast('Product deleted', { type: 'info' });
                       }}
-                      className="inline-flex items-center gap-1 rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-600 hover:bg-rose-100 dark:border-rose-900 dark:bg-rose-950/60"
+                      className="inline-flex items-center gap-1 rounded-xl border border-orange-500/40 bg-orange-500/10 px-3 py-1.5 text-xs font-semibold text-orange-500 hover:bg-rose-100 dark:border-rose-900 dark:bg-rose-950/60"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                       Delete
@@ -353,7 +353,7 @@ function AdminProductsView() {
               <button
                 type="button"
                 onClick={() => setEditingProduct(null)}
-                className="text-slate-400 hover:text-slate-600"
+                className="text-slate-400 hover:text-slate-500"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -393,7 +393,7 @@ function AdminProductsView() {
             </div>
             <button
               type="submit"
-              className="w-full rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+              className="w-full rounded-xl bg-[var(--sk-accent)] py-2.5 text-sm font-semibold text-white hover:bg-[var(--sk-accent-hover)]"
             >
               Save Changes
             </button>
@@ -409,7 +409,7 @@ function AdminOrdersView() {
   const { showToast } = useToast();
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xs dark:border-slate-800 dark:bg-slate-900">
       <div className="border-b border-slate-200 px-6 py-4 dark:border-slate-800">
         <h2 className="text-lg font-bold text-slate-900 dark:text-white">
           Orders ({orders.length})
@@ -421,7 +421,7 @@ function AdminOrdersView() {
           No orders have been placed yet.
         </div>
       ) : (
-        <div className="divide-y divide-slate-100 dark:divide-slate-800">
+        <div className="divide-y divide-slate-200/70 dark:divide-slate-800">
           {orders.map((order) => (
             <div
               key={order.id}
@@ -446,7 +446,7 @@ function AdminOrdersView() {
                   showToast(`Order #${order.id} marked ${e.target.value}`);
                 }}
                 aria-label={`Update status for order ${order.id}`}
-                className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-900 outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
               >
                 <option value="Processing">Processing</option>
                 <option value="Shipped">Shipped</option>
@@ -480,7 +480,7 @@ export function AdminPage() {
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
             Admin Console
           </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Monitor store metrics, manage products, and update order statuses.
           </p>
         </div>
@@ -496,8 +496,8 @@ export function AdminPage() {
                 to={to}
                 className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold transition ${
                   active
-                    ? 'bg-indigo-600 text-white shadow-xs'
-                    : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                    ? 'bg-[var(--sk-accent)] text-white shadow-xs'
+                    : 'border border-[var(--sk-border)] bg-white text-[var(--sk-text)] hover:bg-[var(--sk-bg-alt)]'
                 }`}
               >
                 <Icon className="h-4 w-4" />

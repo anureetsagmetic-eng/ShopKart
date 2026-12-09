@@ -50,7 +50,7 @@ export function SearchPage() {
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
             {query ? `Results for "${query}"` : 'Search ShopKart'}
           </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             {query
               ? `${results.length} matching ${results.length === 1 ? 'product' : 'products'} found`
               : 'Enter a keyword, product name, or category.'}
@@ -64,7 +64,7 @@ export function SearchPage() {
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
             placeholder="Search products..."
-            className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pr-4 pl-10 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            className="w-full rounded-xl border border-[var(--sk-border)] bg-white py-2.5 pr-4 pl-10 text-sm text-[var(--sk-text)] outline-none focus:border-[var(--sk-accent)]"
           />
         </form>
       </div>

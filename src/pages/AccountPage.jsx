@@ -98,7 +98,7 @@ export function AccountPage() {
 
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3.5">
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-600 text-lg font-bold text-white">
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--sk-accent)] text-lg font-bold text-white">
             {user?.name?.[0]?.toUpperCase() || 'U'}
           </span>
           <div>
@@ -117,7 +117,7 @@ export function AccountPage() {
             logout();
             navigate('/');
           }}
-          className="inline-flex items-center gap-2 self-start rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+          className="inline-flex items-center gap-2 self-start rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-900 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
         >
           <LogOut className="h-3.5 w-3.5" />
           Sign Out
@@ -152,9 +152,9 @@ export function AccountPage() {
                 return (
                   <div
                     key={order.id}
-                    className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900"
+                    className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900"
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4 dark:border-slate-800">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/70 pb-4 dark:border-slate-800">
                       <div>
                         <span className="text-sm font-bold text-slate-900 dark:text-white">
                           Order #{order.id}
@@ -163,7 +163,7 @@ export function AccountPage() {
                           {order.date}
                         </span>
                       </div>
-                      <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+                      <span className="rounded-full bg-[var(--sk-accent-soft)] px-3 py-1 text-xs font-bold text-[var(--sk-accent-text)]">
                         {order.status || 'Processing'} ·{' '}
                         {formatCurrency(order.total)}
                       </span>
@@ -179,7 +179,7 @@ export function AccountPage() {
                               className={`mx-auto flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold ${
                                 done
                                   ? 'bg-emerald-600 text-white'
-                                  : 'bg-slate-200 text-slate-500 dark:bg-slate-800'
+                                  : 'bg-slate-100 text-slate-500 dark:bg-slate-800'
                               }`}
                             >
                               <CheckCircle2 className="h-4 w-4" />
@@ -228,19 +228,19 @@ export function AccountPage() {
         )}
 
         {activeTab === 'profile' && (
-          <div className="max-w-lg rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+          <div className="max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
             <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white">
-              <User className="h-5 w-5 text-indigo-600" />
+              <User className="h-5 w-5 text-[var(--sk-accent)]" />
               Profile Information
             </h2>
             <dl className="mt-4 space-y-3 text-sm">
-              <div className="flex justify-between border-b border-slate-100 pb-2 dark:border-slate-800">
+              <div className="flex justify-between border-b border-slate-200/70 pb-2 dark:border-slate-800">
                 <dt className="text-slate-500">Full Name</dt>
                 <dd className="font-semibold text-slate-900 dark:text-white">
                   {user?.name}
                 </dd>
               </div>
-              <div className="flex justify-between border-b border-slate-100 pb-2 dark:border-slate-800">
+              <div className="flex justify-between border-b border-slate-200/70 pb-2 dark:border-slate-800">
                 <dt className="text-slate-500">Email</dt>
                 <dd className="font-semibold text-slate-900 dark:text-white">
                   {user?.email}
@@ -248,7 +248,7 @@ export function AccountPage() {
               </div>
               <div className="flex justify-between">
                 <dt className="text-slate-500">Account Role</dt>
-                <dd className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-bold text-indigo-700 uppercase dark:bg-indigo-950/60 dark:text-indigo-300">
+                <dd className="rounded-full bg-[var(--sk-accent-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--sk-accent-text)] uppercase">
                   {user?.role || 'customer'}
                 </dd>
               </div>
@@ -262,15 +262,15 @@ export function AccountPage() {
               {addresses.map((addr) => (
                 <div
                   key={addr.id}
-                  className="flex items-start justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900"
+                  className="flex items-start justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900"
                 >
                   <div className="flex gap-3">
-                    <MapPin className="mt-0.5 h-5 w-5 text-indigo-600" />
+                    <MapPin className="mt-0.5 h-5 w-5 text-[var(--sk-accent)]" />
                     <div>
                       <p className="text-sm font-bold text-slate-900 dark:text-white">
                         {addr.label}
                       </p>
-                      <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-300">
+                      <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-300">
                         {addr.street}, {addr.city} {addr.postalCode}
                       </p>
                     </div>
@@ -283,7 +283,7 @@ export function AccountPage() {
                       )
                     }
                     aria-label="Delete address"
-                    className="text-slate-400 hover:text-rose-600"
+                    className="text-slate-400 hover:text-orange-500"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -293,10 +293,10 @@ export function AccountPage() {
 
             <form
               onSubmit={handleAddAddress}
-              className="space-y-3 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs lg:col-span-5 dark:border-slate-800 dark:bg-slate-900"
+              className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs lg:col-span-5 dark:border-slate-800 dark:bg-slate-900"
             >
               <h2 className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white">
-                <Plus className="h-4 w-4 text-indigo-600" />
+                <Plus className="h-4 w-4 text-[var(--sk-accent)]" />
                 Add Address
               </h2>
               <input
@@ -304,14 +304,14 @@ export function AccountPage() {
                 value={label}
                 onChange={(e) => setLabel(e.target.value)}
                 placeholder="Label (e.g. Home, Office)"
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="w-full rounded-xl border border-[var(--sk-border)] px-3 py-2 text-sm text-[var(--sk-text)] outline-none focus:border-[var(--sk-accent)]"
               />
               <input
                 type="text"
                 value={street}
                 onChange={(e) => setStreet(e.target.value)}
                 placeholder="Street Address *"
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="w-full rounded-xl border border-[var(--sk-border)] px-3 py-2 text-sm text-[var(--sk-text)] outline-none focus:border-[var(--sk-accent)]"
               />
               <div className="grid grid-cols-2 gap-2">
                 <input
@@ -319,19 +319,19 @@ export function AccountPage() {
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
                   placeholder="City *"
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="w-full rounded-xl border border-[var(--sk-border)] px-3 py-2 text-sm text-[var(--sk-text)] outline-none focus:border-[var(--sk-accent)]"
                 />
                 <input
                   type="text"
                   value={postalCode}
                   onChange={(e) => setPostalCode(e.target.value)}
                   placeholder="Postal Code *"
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="w-full rounded-xl border border-[var(--sk-border)] px-3 py-2 text-sm text-[var(--sk-text)] outline-none focus:border-[var(--sk-accent)]"
                 />
               </div>
               <button
                 type="submit"
-                className="w-full rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+                className="w-full rounded-xl bg-[var(--sk-accent)] py-2.5 text-sm font-semibold text-white hover:bg-[var(--sk-accent-hover)]"
               >
                 Save Address
               </button>
@@ -353,7 +353,7 @@ export function AccountPage() {
               {wishlist.map((product) => (
                 <div
                   key={product.id}
-                  className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
+                  className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
                 >
                   <Link to={`/product/${product.id}`}>
                     <img
@@ -364,7 +364,7 @@ export function AccountPage() {
                     <h3 className="mt-3 line-clamp-1 text-sm font-bold text-slate-900 dark:text-white">
                       {product.name}
                     </h3>
-                    <p className="text-sm font-bold text-indigo-600">
+                    <p className="text-sm font-bold text-[var(--sk-accent)]">
                       {formatCurrency(product.price)}
                     </p>
                   </Link>
@@ -376,7 +376,7 @@ export function AccountPage() {
                         removeFromWishlist(product.id);
                         showToast(`Moved ${product.name} to cart`);
                       }}
-                      className="inline-flex flex-1 items-center justify-center gap-1 rounded-xl bg-slate-900 py-2 text-xs font-semibold text-white hover:bg-indigo-600 dark:bg-indigo-600"
+                      className="inline-flex flex-1 items-center justify-center gap-1 rounded-xl bg-[var(--sk-accent)] py-2 text-xs font-semibold text-white hover:bg-[var(--sk-accent-hover)]"
                     >
                       <ShoppingCart className="h-3.5 w-3.5" />
                       Add to Cart
@@ -385,7 +385,7 @@ export function AccountPage() {
                       type="button"
                       onClick={() => removeFromWishlist(product.id)}
                       aria-label="Remove from wishlist"
-                      className="rounded-xl border border-slate-200 px-2.5 text-rose-600 dark:border-slate-700"
+                      className="rounded-xl border border-slate-200 px-2.5 text-orange-500 dark:border-slate-700"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
