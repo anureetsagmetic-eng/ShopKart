@@ -36,18 +36,22 @@ export function AuthProvider({ children }) {
     }
   };
 
-  const signup = ({ name, email, password }) => {
+  const signup = ({ name, email, password, role = 'customer' }) => {
     const trimmedEmail = email.trim().toLowerCase();
     const users = getUsers();
     if (users.some((u) => u.email === trimmedEmail)) {
       return { ok: false, error: 'An account with this email already exists.' };
     }
 
+    const assignedRole =
+      trimmedEmail === 'admin@shopkart.com' ? 'admin' : role;
+
     const newUser = {
       id: Date.now().toString(),
       name: name.trim(),
       email: trimmedEmail,
       password,
+      role: assignedRole,
       createdAt: new Date().toISOString(),
     };
 
@@ -56,6 +60,7 @@ export function AuthProvider({ children }) {
       id: newUser.id,
       name: newUser.name,
       email: newUser.email,
+      role: newUser.role,
     };
     setUser(sessionUser);
     return { ok: true, user: sessionUser };
@@ -76,6 +81,18 @@ export function AuthProvider({ children }) {
       id: matched.id,
       name: matched.name,
       email: matched.email,
+      role: matched.role || 'customer',
+    };
+    setUser(sessionUser);
+    return { ok: true, user: sessionUser };
+  };
+
+  const loginAsDemoAdmin = () => {
+    const sessionUser = {
+      id: 'demo-admin',
+      name: 'Store Admin',
+      email: 'admin@shopkart.com',
+      role: 'admin',
     };
     setUser(sessionUser);
     return { ok: true, user: sessionUser };
@@ -86,7 +103,9 @@ export function AuthProvider({ children }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, signup, login, logout }}>
+    <AuthContext.Provider
+      value={{ user, signup, login, loginAsDemoAdmin, logout }}
+    >
       {children}
     </AuthContext.Provider>
   );
