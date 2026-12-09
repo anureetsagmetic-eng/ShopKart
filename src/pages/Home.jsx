@@ -4,12 +4,16 @@ import { ProductCard } from '../components/ProductCard';
 import { ProductDetailModal } from '../components/ProductDetailModal';
 import { useProducts } from '../hooks/useProducts';
 
+const INITIAL_VISIBLE_COUNT = 12;
+const LOAD_MORE_STEP = 8;
+
 export function Home() {
   const { products, categories } = useProducts();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [sortBy, setSortBy] = useState('featured');
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
   const [selectedProductId, setSelectedProductId] = useState(null);
 
   const filteredProducts = useMemo(() => {
@@ -39,10 +43,33 @@ export function Home() {
     return filtered;
   }, [products, searchQuery, selectedCategory, sortBy]);
 
+  const visibleProducts = useMemo(
+    () => filteredProducts.slice(0, visibleCount),
+    [filteredProducts, visibleCount]
+  );
+
+  const hasMore = visibleCount < filteredProducts.length;
+
+  const handleSearchChange = (value) => {
+    setSearchQuery(value);
+    setVisibleCount(INITIAL_VISIBLE_COUNT);
+  };
+
+  const handleCategoryChange = (category) => {
+    setSelectedCategory(category);
+    setVisibleCount(INITIAL_VISIBLE_COUNT);
+  };
+
+  const handleSortChange = (value) => {
+    setSortBy(value);
+    setVisibleCount(INITIAL_VISIBLE_COUNT);
+  };
+
   const resetFilters = () => {
     setSearchQuery('');
     setSelectedCategory('All');
     setSortBy('featured');
+    setVisibleCount(INITIAL_VISIBLE_COUNT);
   };
 
   return (
@@ -57,7 +84,7 @@ export function Home() {
           </p>
         </div>
         <span className="text-sm font-medium text-slate-500">
-          Showing {filteredProducts.length} of {products.length} products
+          Showing {visibleProducts.length} of {filteredProducts.length} products
         </span>
       </div>
 
@@ -68,7 +95,7 @@ export function Home() {
             <input
               type="text"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => handleSearchChange(e.target.value)}
               placeholder="Search products or categories..."
               aria-label="Search products"
               className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pr-9 pl-10 text-sm text-slate-900 shadow-xs outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
@@ -76,7 +103,7 @@ export function Home() {
             {searchQuery && (
               <button
                 type="button"
-                onClick={() => setSearchQuery('')}
+                onClick={() => handleSearchChange('')}
                 aria-label="Clear search"
                 className="absolute top-1/2 right-3 -translate-y-1/2 text-slate-400 hover:text-slate-600"
               >
@@ -89,7 +116,7 @@ export function Home() {
             <ArrowUpDown className="h-4 w-4 shrink-0 text-slate-400" />
             <select
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
+              onChange={(e) => handleSortChange(e.target.value)}
               aria-label="Sort products"
               className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-700 shadow-xs outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 sm:w-auto"
             >
@@ -110,12 +137,11 @@ export function Home() {
             <button
               key={category}
               type="button"
-              onClick={() => setSelectedCategory(category)}
-              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
-                selectedCategory === category
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-              }`}
+              onClick={() => handleCategoryChange(category)}
+              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${selectedCategory === category
+                ? 'bg-indigo-600 text-white shadow-xs'
+                : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                }`}
             >
               {category}
             </button>
@@ -140,18 +166,34 @@ export function Home() {
           </button>
         </div>
       ) : (
-        <section
-          aria-label="Product catalog"
-          className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
-        >
-          {filteredProducts.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              onSelectProduct={setSelectedProductId}
-            />
-          ))}
-        </section>
+        <>
+          <section
+            aria-label="Product catalog"
+            className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
+          >
+            {visibleProducts.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                onSelectProduct={setSelectedProductId}
+              />
+            ))}
+          </section>
+
+          {hasMore && (
+            <div className="mt-10 flex justify-center">
+              <button
+                type="button"
+                onClick={() =>
+                  setVisibleCount((prev) => prev + LOAD_MORE_STEP)
+                }
+                className="rounded-xl border border-slate-200 bg-white px-8 py-3 text-sm font-semibold text-slate-800 shadow-xs transition hover:border-indigo-600 hover:bg-indigo-600 hover:text-white active:scale-[0.98]"
+              >
+                Load More
+              </button>
+            </div>
+          )}
+        </>
       )}
 
       {selectedProductId !== null && (

@@ -5,7 +5,7 @@ export const ProductsContext = createContext(null);
 
 const PRODUCTS_KEY = 'shopkart_products';
 const CATALOG_VERSION_KEY = 'shopkart_catalog_version';
-const CURRENT_CATALOG_VERSION = '5';
+const CURRENT_CATALOG_VERSION = '6';
 
 const DEFAULT_REVIEWS = {
   1: [

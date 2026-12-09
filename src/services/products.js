@@ -277,7 +277,7 @@ export const products = [
     price: 45.0,
     category: 'Tech',
     image:
-      'https://images.unsplash.com/photo-1586816879360-004f5b0c51e3?auto=format&fit=crop&w=600&q=80',
+      'https://images.unsplash.com/photo-1603674554159-b62f6febbce5?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
   },
   {
     id: 36,
